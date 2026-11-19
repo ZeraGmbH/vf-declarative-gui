@@ -24,7 +24,7 @@ RecorderFetchAndCache::RecorderFetchAndCache(VeinStorage::AbstractEventSystem *c
     m_instance = this;
 
     init();
-    connect(m_entryVeinSessionNameComponent.get(), &VeinStorage::AbstractComponent::sigValueChange, [&](QVariant sessionName) {
+    connect(m_entryVeinSessionNameComponent.get(), &VeinStorage::AbstractComponent::sigValueChange, this, [&](QVariant sessionName) {
         if(!sessionName.toString().isEmpty()) {
             init();
         }

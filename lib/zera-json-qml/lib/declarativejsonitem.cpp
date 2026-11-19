@@ -101,7 +101,7 @@ void DeclarativeJsonItem::createPropertyMapRecursive(DeclarativeJsonItem *qmlPro
 
 void DeclarativeJsonItem::savePropertyMapRecursive(DeclarativeJsonItem *qmlPropMap, QJsonObject &jsonObject)
 {
-    for(QJsonObject::iterator iter=jsonObject.begin(); iter!=jsonObject.constEnd(); ++iter) {
+    for (auto iter=jsonObject.constBegin(); iter!=jsonObject.constEnd(); ++iter) {
         if(iter->isObject()) {
             // json sub
             QJsonObject subJsonObj(jsonObject.value(iter.key()).toObject());
