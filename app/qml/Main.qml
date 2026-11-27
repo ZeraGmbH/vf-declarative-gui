@@ -265,41 +265,34 @@ Window {
 
             function initModel() {
                 const hasEntity = VeinEntity.hasEntity
-                if(SessionState.emobSession) {
+                if(SessionState.emobSession) { // EMOB
                     let emobTitle = "Actual values & Meter tests"
                     if(SessionState.currentSession.includes('-ac'))
                         appendItem(emobTitle, "act_values.png", "EMOBActualValueTabsPageAC.qml", errMeasRunHelper)
                     else if(SessionState.dcSession)
                         appendItem(emobTitle, "act_values.png", "EMOBActualValueTabsPageDC.qml", errMeasRunHelper)
                 }
-                else if(SessionState.dcSession)
+                else if(SessionState.dcSession) // LEM
                     appendItem("Actual values DC", "act_values.png", "DCActualValueTabsPage.qml")
-                else if(hasEntity("RMSModule1") &&
-                        hasEntity("LambdaModule1") &&
-                        hasEntity("THDNModule1") &&
-                        hasEntity("DFTModule1") &&
-                        hasEntity("POWER1Module1") &&
-                        hasEntity("POWER1Module2") &&
-                        hasEntity("POWER1Module3") &&
-                        hasEntity("RangeModule1"))
+                else if(!SessionState.refSession) // Default
                     appendItem("Actual values", "act_values.png", "ActualValueTabsPage.qml")
 
                 if(!SessionState.dcSession && (hasEntity("FFTModule1") || hasEntity("OSCIModule1")))
                     appendItem("Harmonics & Curves", "osci.png", "FftTabPage.qml")
 
+                if(hasEntity("POWER2Module1"))
+                    appendItem("CED power values", "ced_power_values.png", "CEDModulePage.qml")
                 if(hasEntity("Power3Module1"))
                     appendItem("Harmonic power values", "hpower.png", "HarmonicPowerTabPage.qml")
 
                 if(!SessionState.refSession) {
                     if(!SessionState.emobSession) {
                         if(hasEntity("SEC1Module1") ||
-                           hasEntity("SEC1Module2") ||
-                           hasEntity("SEM1Module1") ||
-                           hasEntity("SPM1Module1"))
+                           hasEntity("SEC1Module2"))
                             appendItem("Comparison measurements", "error_calc.png", "ComparisonTabsView.qml", errMeasRunHelper)
                     }
                 }
-                else if(hasEntity("SEC1Module1"))
+                else
                     appendItem("Quartz reference measurement", "error_calc.png", "QuartzModulePage.qml", errMeasRunHelper)
 
                 if(hasEntity("Burden1Module1") || hasEntity("Burden1Module2"))
@@ -308,10 +301,7 @@ Window {
                 if(hasEntity("Transformer1Module1"))
                     appendItem("Transformer values", "transformer.png", "TransformerModulePage.qml")
 
-                if(hasEntity("POWER2Module1"))
-                    appendItem("CED power values", "ced_power_values.png", "CEDModulePage.qml")
-
-                if(hasEntity("REFERENCEModule1") && hasEntity("DFTModule1"))
+                if(SessionState.refSession)
                     appendItem("DC reference values", "ref_values.png", "RefModulePage.qml")
             }
         }
