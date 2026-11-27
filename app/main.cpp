@@ -170,6 +170,7 @@ int main(int argc, char *argv[])
 
     QLoggingCategory::setFilterRules(loggingFilters.join("\n"));
 
+    QApplication::setDesktopSettingsAware(false);
     QApplication::setAttribute(Qt::AA_EnableHighDpiScaling);
     QApplication app(argc, argv);
 
