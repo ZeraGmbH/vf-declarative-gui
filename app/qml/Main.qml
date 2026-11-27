@@ -75,7 +75,7 @@ Window {
     function handleSessionEnter() {
         pageLoader.active = true // async -> as early as possible
         dynamicPageModel.clear()
-        ModuleIntrospection.reloadIntrospection();
+        ModuleIntrospection.loadIntrospection();
         dynamicPageModel.initModel();
 
         // rescue dyn sources binding over session change

@@ -31,7 +31,7 @@ Item {
     property var bleIntrospection: {{}}
     property var dspSuperIntrospection: {{}}
 
-    function reloadIntrospection() {
+    function loadIntrospection() {
         var ve = VeinEntity
         systemIntrospection = Qt.binding(function() { return ve.hasEntity("_System") ? JSON.parse(ve.getEntity("_System").INF_ModuleInterface) : {} })
         rangeIntrospection = Qt.binding(function() { return ve.hasEntity("RangeModule1") ? JSON.parse(ve.getEntity("RangeModule1").INF_ModuleInterface) : {} })
