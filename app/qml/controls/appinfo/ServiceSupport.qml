@@ -8,6 +8,7 @@ import ZeraComponents 1.0
 import VeinEntity 1.0
 import anmsettings 1.0
 import '../../controls'
+import '../../controls/update'
 
 Item {
     id: root

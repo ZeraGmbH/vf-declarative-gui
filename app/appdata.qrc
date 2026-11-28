@@ -21,9 +21,9 @@
         <file>qml/controls/actual_values/ActualValuesRowNoSum.qml</file>
         <file>qml/controls/actual_values/TempHumidityPressureRow.qml</file>
         <file>qml/controls/AnimationActivity.qml</file>
-        <file>qml/controls/UpdateProcess.qml</file>
-        <file>qml/controls/UpdateWrapperQml.qml</file>
-        <file>qml/controls/ReleaseInfo.qml</file>
+        <file>qml/controls/update/UpdateProcess.qml</file>
+        <file>qml/controls/update/UpdateWrapperQml.qml</file>
+        <file>qml/controls/update/ReleaseInfo.qml</file>
         <file>qml/controls/appinfo/DeviceInformation.qml</file>
         <file>qml/controls/appinfo/LicenseInformation.qml</file>
         <file>qml/controls/appinfo/ServiceSupport.qml</file>
