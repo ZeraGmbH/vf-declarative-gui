@@ -11,7 +11,7 @@ import DeclarativeJson 1.0
 Item {
     id: dataEditor
     // we need a reference to menu stack layout to move around
-    property var menuStackLayout
+    property StackLayout menuStackLayout
 
     anchors.fill: parent
     readonly property real rowHeight: Math.max(parent.height / 12, 10)

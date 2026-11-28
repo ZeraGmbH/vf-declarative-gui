@@ -12,7 +12,7 @@ import "../../helpers"
 Item {
     id: root
     // we need a reference to menu stack layout to move around
-    property var menuStackLayout
+    property StackLayout menuStackLayout
 
     // 'private' properties
     property QtObject customerData: VeinEntity.getEntity("CustomerData")
