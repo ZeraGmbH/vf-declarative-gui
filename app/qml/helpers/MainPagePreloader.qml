@@ -92,7 +92,7 @@ Item {
         else
             doActivatePageLoader(loader, loaderLoggedName)
     }
-    property var pendingLoader
+    property Loader pendingLoader
     function doActivatePageLoader(loader, loaderLoggedName) {
         if (loader.status === Loader.Ready) {
             console.info(loaderLoggedName + " is already loaded - continue with next.")
