@@ -13,7 +13,7 @@ import ZeraThemeConfig 1.0
 Item {
     id: root
 
-    property var model;
+    property ListModel model;
     property double m_w: width
     property double m_h: height
     readonly property double scaleFactor: Math.min(m_w/1024, m_h/600);

@@ -13,7 +13,7 @@ import AppStarterForWebGLSingleton 1.0
 Item {
     id: root
 
-    property var model;
+    property ListModel model;
     readonly property double scaleFactor: Math.min(width/1024, height/600);
 
     // negative for no element
