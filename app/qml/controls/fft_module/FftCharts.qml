@@ -7,7 +7,7 @@ import GlobalConfig 1.0
 import ColorSettings 1.0
 import FunctionTools 1.0
 import ModuleIntrospection 1.0
-import MeasChannelInfo
+import MeasChannelInfo 1.0
 import ZeraTranslation 1.0
 import ZeraComponents 1.0
 import SlowMachineSettingsHelper 1.0
