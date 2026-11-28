@@ -165,8 +165,10 @@ int main(int argc, char *argv[])
                                                   QString("%1.debug=false").arg(VEIN_NET_INTRO_VERBOSE().categoryName()) << //< Introspection logging is still enabled
                                                   QString("%1.debug=false").arg(VEIN_NET_TCP_VERBOSE().categoryName()) <<
                                                   QString("%1.debug=false").arg(VEIN_API_QML_INTROSPECTION().categoryName()) <<
-                                                  QString("%1.debug=false").arg(VEIN_API_QML_VERBOSE().categoryName()) <<
-                                                  "qt.scenegraph.general=true";
+                                                  QString("%1.debug=false").arg(VEIN_API_QML_VERBOSE().categoryName());
+    // We introduced this to convice AI that rendering is accelerated and not software rastered
+    // Due to huge noise do not keep it in production/development
+    //loggingFilters.append("qt.scenegraph.general=true");
 
     QLoggingCategory::setFilterRules(loggingFilters.join("\n"));
 
