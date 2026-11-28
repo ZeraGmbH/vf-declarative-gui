@@ -11,7 +11,7 @@ Item {
     id: root
 
     // we need a reference to menu stack layout to move around
-    property var menuStackLayout
+    property StackLayout menuStackLayout
 
     readonly property var availableSingleContentSets: {
         // We want to have our buttons sorted

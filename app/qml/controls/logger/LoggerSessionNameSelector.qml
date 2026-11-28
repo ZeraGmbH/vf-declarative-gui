@@ -12,7 +12,7 @@ import FontAwesomeHash 1.0
 Item {
     id: root
     // we need a reference to menu stack layout to move around
-    property var menuStackLayout
+    property StackLayout menuStackLayout
     // how are we closing: true: go back to export view / false: show logger menu
     property bool goBackExport: false
 
