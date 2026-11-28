@@ -8,6 +8,7 @@ import FunctionTools 1.0
 import TableEventDistributor 1.0
 import ZeraTranslation  1.0
 import ModuleIntrospection 1.0
+import MeasChannelInfo 1.0
 import ZeraComponents 1.0
 import SlowMachineSettingsHelper 1.0
 import ZeraThemeConfig 1.0
@@ -52,7 +53,7 @@ Rectangle {
     }
     InViewSettingsPopup {
         id: settingsPopup
-        settingsRowCount: 2 + (hasAux ? 1 : 0)
+        settingsRowCount: 2 + (MeasChannelInfo.hasAux ? 1 : 0)
         Column {
             anchors.topMargin: rowHeight/2
             anchors.fill: parent

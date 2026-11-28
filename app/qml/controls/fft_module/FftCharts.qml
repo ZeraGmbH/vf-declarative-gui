@@ -7,6 +7,7 @@ import GlobalConfig 1.0
 import ColorSettings 1.0
 import FunctionTools 1.0
 import ModuleIntrospection 1.0
+import MeasChannelInfo
 import ZeraTranslation 1.0
 import ZeraComponents 1.0
 import SlowMachineSettingsHelper 1.0
@@ -46,7 +47,7 @@ ListView {
 
     InViewSettingsPopup {
         id: settingsPopup
-        settingsRowCount: (hasAux ? 1 : 0)
+        settingsRowCount: (MeasChannelInfo.hasAux ? 1 : 0)
         Column {
             anchors.topMargin: settingsPopup.rowHeight/2
             anchors.fill: parent

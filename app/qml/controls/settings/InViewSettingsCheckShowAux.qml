@@ -10,9 +10,8 @@ Loader {
     // Properies to set
     property real enabledHeight
 
-    readonly property bool hasAux: MeasChannelInfo.channelCountTotal > 6
-    active: hasAux
-    height: hasAux ? enabledHeight : 0
+    active: MeasChannelInfo.hasAux
+    height: active ? enabledHeight : 0
     sourceComponent: ZCheckBox {
         anchors.fill: parent
         text: "<b>" + Z.tr("Show AUX phase values") + "</b>"

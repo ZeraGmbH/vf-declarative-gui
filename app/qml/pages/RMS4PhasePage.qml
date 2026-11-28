@@ -2,6 +2,7 @@ import QtQuick 2.0
 import QtQuick.Controls 2.0
 import QtQuick.Controls.Material 2.0
 import GlobalConfig 1.0
+import MeasChannelInfo 1.0
 import ColorSettings 1.0
 import FunctionTools 1.0
 import TableEventDistributor 1.0
@@ -47,7 +48,7 @@ Item {
     }
     InViewSettingsPopup {
         id: settingsPopup
-        settingsRowCount: (hasAux ? 1 : 0)
+        settingsRowCount: (MeasChannelInfo.hasAux ? 1 : 0)
         Column {
             anchors.topMargin: settingsPopup.rowHeight/2
             anchors.fill: parent

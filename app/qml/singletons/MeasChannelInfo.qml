@@ -7,6 +7,7 @@ import ModuleIntrospection 1.0
 Item {
     id: measChannelInfo
     readonly property int channelCountTotal: GC.entityInitializationDone ? ModuleIntrospection.rangeIntrospection.ModuleInfo.ChannelCount : 0
+    readonly property bool hasAux: channelCountTotal > 6
     readonly property var channelNames: {
         var names = []
         if (GC.entityInitializationDone) {

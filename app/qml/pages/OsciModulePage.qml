@@ -37,7 +37,7 @@ Item {
 
     InViewSettingsPopup {
         id: settingsPopup
-        settingsRowCount: (hasAux ? 1 : 0)
+        settingsRowCount: (MeasChannelInfo.hasAux ? 1 : 0)
         Column {
             anchors.topMargin: settingsPopup.rowHeight/2
             anchors.fill: parent
