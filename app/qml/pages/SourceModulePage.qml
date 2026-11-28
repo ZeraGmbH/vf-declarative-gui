@@ -7,7 +7,6 @@ import ZeraTranslation 1.0
 import GlobalConfig 1.0
 import ColorSettings 1.0
 import FunctionTools 1.0
-import ModuleIntrospection 1.0
 import DeclarativeJson 1.0
 import FontAwesomeHash 1.0
 import FontAwesomeQml 1.0

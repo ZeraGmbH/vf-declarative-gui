@@ -7,7 +7,6 @@ import VeinEntity 1.0
 import ZeraTranslation 1.0
 import GlobalConfig 1.0
 import FunctionTools 1.0
-import ModuleIntrospection 1.0
 import PowerModuleVeinGetter 1.0
 import ZeraComponents 1.0
 import ZeraVeinComponents 1.0

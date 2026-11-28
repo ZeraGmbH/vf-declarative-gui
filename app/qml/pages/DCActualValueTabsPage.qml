@@ -4,7 +4,6 @@ import QtQuick.Controls 2.4
 import QtQuick.Controls.Material 2.0
 import ZeraTranslation  1.0
 import GlobalConfig 1.0
-import ModuleIntrospection 1.0
 import ZeraComponents 1.0
 
 BaseTabPage {
