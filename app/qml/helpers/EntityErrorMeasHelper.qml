@@ -8,10 +8,10 @@ Item {
     readonly property bool hasSEM1: GC.entityInitializationDone && VeinEntity.hasEntity("SEM1Module1")
     readonly property bool hasSPM1: GC.entityInitializationDone && VeinEntity.hasEntity("SPM1Module1")
 
-    readonly property var sec1mod1Entity: hasSEC1 ? VeinEntity.getEntity("SEC1Module1") : null
-    readonly property var sec1mod2Entity: hasSEC1_2 ? VeinEntity.getEntity("SEC1Module2") : null
-    readonly property var sem1mod1Entity: hasSEM1 ? VeinEntity.getEntity("SEM1Module1") : null
-    readonly property var spm1mod1Entity: hasSPM1 ? VeinEntity.getEntity("SPM1Module1") : null
+    readonly property QtObject sec1mod1Entity: hasSEC1 ? VeinEntity.getEntity("SEC1Module1") : null
+    readonly property QtObject sec1mod2Entity: hasSEC1_2 ? VeinEntity.getEntity("SEC1Module2") : null
+    readonly property QtObject sem1mod1Entity: hasSEM1 ? VeinEntity.getEntity("SEM1Module1") : null
+    readonly property QtObject spm1mod1Entity: hasSPM1 ? VeinEntity.getEntity("SPM1Module1") : null
 
     readonly property bool sec1mod1Running: hasSEC1 && sec1mod1Entity.PAR_StartStop === 1
     readonly property bool sec1mod2Running: hasSEC1_2 && sec1mod2Entity.PAR_StartStop === 1
