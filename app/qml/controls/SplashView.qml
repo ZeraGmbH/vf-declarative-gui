@@ -29,7 +29,7 @@ Item {
     Loader {
         id: loaderButtonStoreLog
         active: !safeDelay.running && !splashItem.firmwareUpdateRunning
-        source: "qrc:/qml/controls/ButtonStoreLogWrapper.qml"
+        source: "qrc:/qml/controls/appinfo/ButtonStoreLogWrapper.qml"
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.bottom: parent.bottom
         height: parent.height * 0.125

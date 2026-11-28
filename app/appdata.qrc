@@ -2,7 +2,7 @@
     <qresource prefix="/">
         <file>qtquickcontrols2.conf</file>
         <file>qml/Main.qml</file>
-        <file>qml/controls/ButtonStoreLogWrapper.qml</file>
+        <file>qml/controls/appinfo/ButtonStoreLogWrapper.qml</file>
         <file>qml/controls/GridItem.qml</file>
         <file>qml/controls/GridRect.qml</file>
         <file>qml/controls/PagePathView.qml</file>
