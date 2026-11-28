@@ -1,7 +1,5 @@
 import QtQuick 2.12
 import QtQuick.Controls 2.12
-import QtQuick.Controls.Material 2.12
-import QtQuick.Controls.Material.impl 2.12
 import VeinEntity 1.0
 import ZeraLocale 1.0
 import ZeraTranslation 1.0
