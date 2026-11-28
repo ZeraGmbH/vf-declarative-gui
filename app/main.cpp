@@ -162,7 +162,7 @@ int main(int argc, char *argv[])
 
     QStringList loggingFilters = QStringList() << QString("%1.debug=false").arg(VEIN_EVENT().categoryName()) <<
                                                   QString("%1.debug=false").arg(VEIN_NET_VERBOSE().categoryName()) <<
-                                                  QString("%1.debug=false").arg(VEIN_NET_INTRO_VERBOSE().categoryName()) << //< Introspection logging is still enabled
+                                                  QString("%1.debug=false").arg(VEIN_NET_INTRO_VERBOSE().categoryName()) <<
                                                   QString("%1.debug=false").arg(VEIN_NET_TCP_VERBOSE().categoryName()) <<
                                                   QString("%1.debug=false").arg(VEIN_API_QML_INTROSPECTION().categoryName()) <<
                                                   QString("%1.debug=false").arg(VEIN_API_QML_VERBOSE().categoryName());
