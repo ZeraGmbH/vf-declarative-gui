@@ -3,6 +3,7 @@ import QtQuick.Controls 2.14
 import QtQuick.Layouts 1.4
 import QtQuick.Controls.Material 2.0
 import ModuleIntrospection 1.0
+import MeasChannelInfo 1.0
 import GlobalConfig 1.0
 import ColorSettings 1.0
 import VeinEntity 1.0
@@ -29,7 +30,6 @@ Loader {
         parent: root.parent
 
         closePolicy: Popup.CloseOnPressOutside | Popup.CloseOnEscape
-        readonly property int channelCount: ModuleIntrospection.rangeIntrospection.ModuleInfo.ChannelCount
         readonly property bool devMode: VeinEntity.getEntity("_System").DevMode
         onAboutToShow: {
             sliderCurrent.value = CS.currentBrightness
@@ -65,7 +65,7 @@ Loader {
                     anchors.fill: parent
                     anchors.leftMargin: 8
                     Repeater {
-                        model: popup.channelCount
+                        model: MeasChannelInfo.channelCountTotal
                         Label {
                             Layout.fillHeight: true
                             text: Z.tr(ModuleIntrospection.rangeIntrospection.ComponentInfo[`PAR_Channel${index+1}Range`].ChannelName)

@@ -1,5 +1,4 @@
 import QtQuick 2.0
-import ModuleIntrospection 1.0
 import VeinEntity 1.0
 import QtQuick.Controls 2.0
 import QtQuick.Controls.Material 2.0
@@ -22,9 +21,8 @@ Loader {
             width: invisibleRoot.width
             height: invisibleRoot.height
 
-            readonly property int channelCount: ModuleIntrospection.rangeIntrospection.ModuleInfo.ChannelCount
             readonly property QtObject rangeModule: VeinEntity.getEntity("RangeModule1")
-            property int contentWidth: root.width/(root.channelCount/2)*0.9
+            property int contentWidth: Math.max(root.width / (MeasChannelInfo.channelCountTotal / 2) * 0.9, 1)
 
             RangeIndicatorLine {
                 id: voltageList

@@ -7,6 +7,7 @@ import SessionState 1.0
 import GlobalConfig 1.0
 import ColorSettings 1.0
 import ModuleIntrospection 1.0
+import MeasChannelInfo 1.0
 import AppStarterForWebGLSingleton 1.0
 import AppStarterForWebserverSingleton 1.0
 import AppStarterForApi 1.0
@@ -23,7 +24,6 @@ import anmsettings 1.0
 SettingsView {
     id: root
 
-    readonly property int channelCount: ModuleIntrospection.rangeIntrospection.ModuleInfo.ChannelCount
     rowHeight: Math.max(height / 7.1, 10)
     readonly property real pointSize: rowHeight * 0.275
 
@@ -268,7 +268,7 @@ SettingsView {
                 interactive: false
                 Layout.fillHeight: true
                 Layout.fillWidth: true
-                model: root.channelCount
+                model: MeasChannelInfo.channelCountTotal
                 orientation: ListView.Horizontal
                 layoutDirection: "RightToLeft"
                 spacing: 2
@@ -278,14 +278,14 @@ SettingsView {
                     height: rowHeight
                     font.pointSize: pointSize * 0.6
                     text: {
-                        let workingIndex = root.channelCount-index
+                        let workingIndex = MeasChannelInfo.channelCountTotal - index
                         let colorLead = "<font color='" + SlwMachSettingsHelper.getCurrentColor(workingIndex) + "'>"
                         let colorTrail = "</font>"
                         return colorLead + Z.tr(ModuleIntrospection.rangeIntrospection.ComponentInfo["PAR_Channel"+parseInt(workingIndex)+"Range"].ChannelName) + colorTrail
                     }
                     onClicked: {
                         colorPicker.active = true
-                        colorPicker.item.systemIndex = root.channelCount-index
+                        colorPicker.item.systemIndex = MeasChannelInfo.channelCountTotal - index
                         /// @bug setting the the same value twice doesn't reset the sliders
                         colorPicker.item.oldColor = "transparent"
                         colorPicker.item.oldColor = SlwMachSettingsHelper.getCurrentColor(colorPicker.item.systemIndex)

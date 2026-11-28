@@ -4,6 +4,7 @@ import QtQuick.Layouts 1.3
 import QtQuick.Controls 2.0
 import QtQuick.Controls.Material 2.0
 import ModuleIntrospection 1.0
+import MeasChannelInfo 1.0
 import VeinEntity 1.0
 import GlobalConfig 1.0
 import ColorSettings 1.0
@@ -48,7 +49,7 @@ Item {
     }
 
     readonly property QtObject rangeModule: VeinEntity.getEntity("RangeModule1");
-    readonly property int channelCount: GC.showAuxPhases ? ModuleIntrospection.rangeIntrospection.ModuleInfo.ChannelCount : Math.min(6, ModuleIntrospection.rangeIntrospection.ModuleInfo.ChannelCount)
+    readonly property int channelCount: GC.showAuxPhases ? MeasChannelInfo.channelCountTotal : Math.min(6, MeasChannelInfo.channelCountTotal)
 
     // convention that channels are numbered by unit was broken, so do some $%!7 to get the right data
     readonly property var dataModels: [ZGL.OSCIP1Model, ZGL.OSCIP2Model, ZGL.OSCIP3Model, ZGL.OSCIP1Model, ZGL.OSCIP2Model, ZGL.OSCIP3Model,  ZGL.OSCIPNModel, ZGL.OSCIPNModel]

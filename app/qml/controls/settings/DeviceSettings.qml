@@ -13,7 +13,6 @@ import FunctionTools 1.0
 
 SettingsView {
     id: root
-    readonly property int channelCount: ModuleIntrospection.rangeIntrospection.ModuleInfo.ChannelCount
     rowHeight: Math.max(height * 0.11, 10)
     readonly property var validationData: ModuleIntrospection.rangeIntrospection.ComponentInfo.PAR_IgnoreRmsValues.Validation.Data
     readonly property real pointSize: rowHeight * 0.36
