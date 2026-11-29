@@ -17,7 +17,7 @@ import "../settings"
 SettingsView {
     id: root
     // we need a reference to menu stack layout to move around
-    property var menuStackLayout
+    property StackLayout menuStackLayout
 
     horizMargin: GC.standardTextHorizMargin
     rowHeight: parent.height/10
