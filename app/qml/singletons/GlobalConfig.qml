@@ -72,13 +72,13 @@ Item {
     /////////////////////////////////////////////////////////////////////////////
     // Digit settings
     property int digitsTotal: parseInt(Settings.getOption("digitsTotal", "6"))
-    function setDigitsTotal(digits) {
+    function setDigitsTotal(digits : int) {
         digitsTotal = digits
         Settings.setOption("digitsTotal", digits);
     }
 
     property int decimalPlaces: parseInt(Settings.getOption("digits", "4"))
-    function setDecimalPlaces(digits) {
+    function setDecimalPlaces(digits : int) {
         decimalPlaces = digits
         Settings.setOption("digits", digits);
     }
@@ -86,7 +86,7 @@ Item {
     /////////////////////////////////////////////////////////////////////////////
     // Aux phases
     property bool showAuxPhases: parseInt(Settings.getOption("show_aux_phases", "0"))
-    function setShowAuxPhases(showAux) {
+    function setShowAuxPhases(showAux : bool) {
         showAuxPhases = showAux
         var setValue = showAux ? 1 : 0
         Settings.setOption("show_aux_phases", setValue);
@@ -95,14 +95,14 @@ Item {
     /////////////////////////////////////////////////////////////////////////////
     // FFT specials
     property int showFftTableAsRelative: parseInt(Settings.getOption("fft_table_as_relative", "0"))
-    function setShowFftTableAsRelative(isRelative) {
+    function setShowFftTableAsRelative(isRelative : bool) {
         showFftTableAsRelative = isRelative
         var setValue = isRelative ? 1 : 0
         Settings.setOption("fft_table_as_relative", setValue);
     }
 
     property int showFftTableAngles: parseInt(Settings.getOption("fft_table_show_angle", "0"))
-    function setShowFftTableAngle(showAngles) {
+    function setShowFftTableAngle(showAngles : bool) {
         showFftTableAngles = showAngles
         var setValue = showAngles ? 1 : 0
         Settings.setOption("fft_table_show_angle", setValue);
@@ -111,17 +111,17 @@ Item {
     /////////////////////////////////////////////////////////////////////////////
     // Vector settings
     property int vectorType: parseInt(Settings.getOption("vector_type", "0"))
-    function setVectorType(type) {
+    function setVectorType(type : int) {
         vectorType = type
         Settings.setOption("vector_type", type);
     }
     property int vectorStandard: parseInt(Settings.getOption("vector_standard", "0"))
-    function setVectorStandard(standard) {
+    function setVectorStandard(standard : int) {
         vectorStandard = standard
         Settings.setOption("vector_standard", standard);
     }
     property bool vectorCircleMode: parseInt(Settings.getOption("vector_circlecmode", "1"))
-    function setVectorCircleMode(mode) {
+    function setVectorCircleMode(mode : int) {
         vectorCircleMode = mode
         Settings.setOption("vector_circlecmode", mode);
     }
@@ -129,7 +129,7 @@ Item {
     /////////////////////////////////////////////////////////////////////////////
     // Source settings
     property bool sourceSymmetric: parseInt(Settings.getOption("source_symmetric", "1"))
-    function setSourceSymmetric(symmetric) {
+    function setSourceSymmetric(symmetric : bool) {
         sourceSymmetric = symmetric
         var setValue = symmetric ? 1 : 0
         Settings.setOption("source_symmetric", setValue);
@@ -138,25 +138,25 @@ Item {
     /////////////////////////////////////////////////////////////////////////////
     // Graphics settings
     property bool showCurvePhaseOne: parseInt(Settings.getOption("show_curve_phase1", "1"))
-    function setPhaseOne(phaseOne) {
+    function setPhaseOne(phaseOne : bool) {
         showCurvePhaseOne = phaseOne
         var setValue = phaseOne ? 1 : 0
         Settings.setOption("show_curve_phase1", setValue);
     }
     property bool showCurvePhaseTwo: parseInt(Settings.getOption("show_curve_phase2", "1"))
-    function setPhaseTwo(phaseTwo) {
+    function setPhaseTwo(phaseTwo : bool) {
         showCurvePhaseTwo = phaseTwo
         var setValue = phaseTwo ? 1 : 0
         Settings.setOption("show_curve_phase2", setValue);
     }
     property bool showCurvePhaseThree: parseInt(Settings.getOption("show_curve_phase3", "1"))
-    function setPhaseThree(phaseThree) {
+    function setPhaseThree(phaseThree : bool) {
         showCurvePhaseThree = phaseThree
         var setValue = phaseThree ? 1 : 0
         Settings.setOption("show_curve_phase3", setValue);
     }
     property bool showCurveSum: parseInt(Settings.getOption("show_curve_sum", "1"))
-    function setSum(sum) {
+    function setSum(sum : bool) {
         showCurveSum = sum
         var setValue = sum ? 1 : 0
         Settings.setOption("show_curve_sum", setValue);
@@ -164,24 +164,24 @@ Item {
     /////////////////////////////////////////////////////////////////////////////
     // Pinch settings
     property real osciPinchScale: Number(Settings.getOption("osci_pinch_scale", "3"))
-    function setOsciPinchScale(scale) {
+    function setOsciPinchScale(scale : double) {
         osciPinchScale = scale
         Settings.setOption("osci_pinch_scale", scale);
     }
     property real fftChartsPinchScale: Number(Settings.getOption("fft_charts_pinch_scale", "3"))
-    function setFftChartsPinchScale(scale) {
+    function setFftChartsPinchScale(scale : double) {
         fftChartsPinchScale = scale
         Settings.setOption("fft_charts_pinch_scale", scale);
     }
     property real harmonicPowerChartPinchScale: Number(Settings.getOption("harm_power_charts_pinch_scale", "3"))
-    function setHarmonicPowerChartPinchScale(scale) {
+    function setHarmonicPowerChartPinchScale(scale : double) {
         harmonicPowerChartPinchScale = scale
         Settings.setOption("harm_power_charts_pinch_scale", scale);
     }
 
 
     property int energyScaleSelection: parseInt(Settings.getOption("energy_scale_selection", "1")) // 1 -> kWh
-    function setEnergyScaleSelection(selection) {
+    function setEnergyScaleSelection(selection : int) {
         energyScaleSelection = selection
         Settings.setOption("energy_scale_selection", selection);
     }
@@ -197,19 +197,19 @@ Item {
 
 
     property bool pagesGridViewDisplay: parseInt(Settings.getOption("pages_grid_view", ASWGL.isServer ? "1" : "0"))
-    function setPagesGridViewDisplay(isGridView) {
+    function setPagesGridViewDisplay(isGridView : bool) {
         pagesGridViewDisplay = isGridView
         Settings.setOption("pages_grid_view", isGridView ? 1 : 0);
     }
 
     property int screenResolution: parseInt(Settings.getOption("screen_resolution", "0"))
-    function setScreenResolution(resolution) {
+    function setScreenResolution(resolution : int) {
         screenResolution = resolution
         Settings.setOption("screen_resolution", resolution);
     }
 
     property bool showVirtualKeyboard: parseInt(Settings.getOption("show_virtual_keyboard", "1"))
-    function setShowVirtualKeyboard(show) {
+    function setShowVirtualKeyboard(show : bool) {
         showVirtualKeyboard = show
         Settings.setOption("show_virtual_keyboard", show ? 1 : 0);
     }
@@ -218,7 +218,7 @@ Item {
     /////////////////////////////////////////////////////////////////////////////
     // Web remote
     property bool webRemoteOn: parseInt(Settings.getOption("web_remote", "0"))
-    function setWebRemoteOn(on) {
+    function setWebRemoteOn(on : bool) {
         webRemoteOn = on
         Settings.setOption("web_remote", on ? 1 : 0);
     }
@@ -226,7 +226,7 @@ Item {
     /////////////////////////////////////////////////////////////////////////////
     // remote API
     property bool remoteApiOn: parseInt(Settings.getOption("remote_api", "0"))
-    function setRemoteApiOn(on) {
+    function setRemoteApiOn(on : bool) {
         webRemoteOn = on
         Settings.setOption("remote_api", on ? 1 : 0);
     }
@@ -234,7 +234,7 @@ Item {
     /////////////////////////////////////////////////////////////////////////////
     // new releases notification
     property bool notifyOnRelease: parseInt(Settings.getOption("notify_on_new_release", "0"))
-    function setNotifyOnRelease(on) {
+    function setNotifyOnRelease(on : bool) {
         notifyOnRelease = on
         Settings.setOption("notify_on_new_release", on ? 1 : 0);
     }
@@ -261,7 +261,7 @@ Item {
 
     /////////////////////////////////////////////////////////////////////////////
     // This is the central place to distitibute locale change
-    function setLocale(newLocaleStr, writeSettings) {
+    function setLocale(newLocaleStr : string, writeSettings : bool) {
         Z.changeLanguage(newLocaleStr);
         ZLocale.localeName = newLocaleStr
         if(writeSettings) {
@@ -404,14 +404,14 @@ Item {
     }
 
     property int loggerContentType: parseInt(Settings.getOption("logger_content_type", contentTypeEnum.CONTENT_TYPE_CONTEXT))
-    function setLoggerContentType(contentType) {
+    function setLoggerContentType(contentType : int) {
         loggerContentType = contentType
         Settings.setOption("logger_content_type", contentType);
     }
 
     // custom contentSets
     property string loggerCustomContentSets: Settings.getOption("logger_custom_content_sets", "")
-    function setLoggerCustomContentSets(customContentSets) {
+    function setLoggerCustomContentSets(customContentSets : string) {
         loggerCustomContentSets = customContentSets
         Settings.setOption("logger_custom_content_sets", customContentSets)
     }
@@ -432,7 +432,7 @@ Item {
     }
 
     // internal helper: append available only db-content-set
-    function addDbContentSet(dbContentSetList, dbContentSet) {
+    function addDbContentSet(dbContentSetList, dbContentSet : string) {
         var added = false
         var availableDBContentSets = VeinEntity.hasEntity("_LoggingSystem") ? VeinEntity.getEntity("_LoggingSystem").availableContentSets : []
         if(dbContentSet === "ZeraCustom" || availableDBContentSets.includes(dbContentSet)) {
@@ -500,12 +500,12 @@ Item {
     // Database persistance settings TODO: let vein handle this
     property bool dbPersitenceDone: false
     property string currDatabaseFileName: Settings.getOption("logger_db_filename", "")
-    function setCurrDatabaseFileName(databaseFileName) {
+    function setCurrDatabaseFileName(databaseFileName : string) {
         currDatabaseFileName = databaseFileName
         Settings.setOption("logger_db_filename", databaseFileName)
     }
     property string currDatabaseSessionName: Settings.getOption("logger_db_sessionname", "")
-    function setCurrDatabaseSessionName(databaseSessionName) {
+    function setCurrDatabaseSessionName(databaseSessionName : string) {
         currDatabaseSessionName = databaseSessionName
         Settings.setOption("logger_db_sessionname", databaseSessionName)
     }
@@ -514,7 +514,7 @@ Item {
     // Logger settings
 
     // Logger session name macro helpers
-    function loggerSessionNameReplace(strRaw) {
+    function loggerSessionNameReplace(strRaw : string) {
         var customerdataEntity = VeinEntity.hasEntity("CustomerData") ? VeinEntity.getEntity("CustomerData") : null
         var strRet = strRaw
         var dateTime = new Date();
