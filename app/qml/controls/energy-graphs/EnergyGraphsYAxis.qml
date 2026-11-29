@@ -7,8 +7,8 @@ import ZeraThemeConfig 1.0
 
 Item {
     id: root
-    property var graphWidth
-    property var chartView
+    property real graphWidth
+    property ChartView chartView
     property string title
     property string unitBase
     property bool onTheRight: false
