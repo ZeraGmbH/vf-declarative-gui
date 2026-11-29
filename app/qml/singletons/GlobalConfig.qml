@@ -39,7 +39,7 @@ Item {
             index = parseInt(Settings.getOption(sessionNamePrefix + "pageIndex", "0"))
         return index
     }
-    function setLastPageViewIndexSelected(index) {
+    function setLastPageViewIndexSelected(index : int) {
         if(currentSession !== "")
             Settings.setOption(sessionNamePrefix + "pageIndex", index);
         lastPageViewIndexSelectedVolatile = index
@@ -52,19 +52,19 @@ Item {
             tab = parseInt(Settings.getOption(sessionNamePrefix + "page" + lastPageViewIndexSelected + "Tab", "0"))
         return tab
     }
-    function setLastTabSelected(tabNo) {
+    function setLastTabSelected(tabNo : int) {
         Settings.setOption(sessionNamePrefix + "page" + lastPageViewIndexSelected + "Tab", tabNo)
         lastTabSelectedVolatile = tabNo
     }
 
     property int lastSettingsTabSelected: parseInt(Settings.getOption("lastTabSettings", "0"))
-    function setLastSettingsTabSelected(tabNo) {
+    function setLastSettingsTabSelected(tabNo : int) {
         lastSettingsTabSelected = tabNo
         Settings.setOption("lastTabSettings", tabNo)
     }
 
     property int lastInfoTabSelected: parseInt(Settings.getOption("lastTabInfo", "0"))
-    function setLastInfoTabSelected(tabNo) {
+    function setLastInfoTabSelected(tabNo : int) {
         lastInfoTabSelected = tabNo
         Settings.setOption("lastTabInfo", tabNo)
     }
