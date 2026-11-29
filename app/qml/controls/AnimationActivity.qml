@@ -1,7 +1,7 @@
 import QtQuick 2.14
 
 SequentialAnimation {
-    property var targetItem
+    property Item targetItem
     onRunningChanged: {
         if(!running) {
             targetItem.opacity = 1.0
