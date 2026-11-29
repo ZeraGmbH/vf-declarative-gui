@@ -36,7 +36,7 @@ Item {
     // params for createObject
     property var jsonParamInfo
     property var jsonState
-    property var declarativeJsonItem
+    property DeclarativeJsonItem declarativeJsonItem
     property var sendParamsToServer
 
     enum LineType {

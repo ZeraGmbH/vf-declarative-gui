@@ -170,7 +170,7 @@ BaseTabPage {
 
                     property var jsonParamInfo
                     property var jsonState
-                    property var declarativeJsonItem
+                    property DeclarativeJsonItem declarativeJsonItem
                     contentItem: Label {
                         text: jsonParamInfo.Name
                         font.capitalization: Font.AllUppercase
