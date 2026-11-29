@@ -97,7 +97,7 @@ Item {
         id: delayedCloseTimer
         interval: pathView.highlightMoveDuration + 300
         repeat: false
-        property var elementValue
+        property string elementValue
         onTriggered: {
             GC.setLastPageViewIndexSelected(pathView.currentIndex)
             elementSelected({"elementIndex": pathView.currentIndex, "value": elementValue})
