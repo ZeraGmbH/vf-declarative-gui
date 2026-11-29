@@ -7,7 +7,7 @@ import ".."
 
 TabButton {
     id: tabButton
-    property var entity
+    property QtObject entity
     property string baseLabel
     property bool running
 

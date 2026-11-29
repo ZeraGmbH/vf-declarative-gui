@@ -12,7 +12,7 @@ import ZeraThemeConfig 1.0
 Rectangle {
     id: root
     // setters
-    property var entity
+    property QtObject entity
     property var entityIntrospection
     property real rowHeight
     property real pointSize

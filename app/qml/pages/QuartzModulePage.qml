@@ -16,7 +16,7 @@ Item {
     id: root
     clip: true
 
-    property var errCalEntity: VeinEntity.getEntity("SEC1Module1")
+    property QtObject errCalEntity: VeinEntity.getEntity("SEC1Module1")
     property var moduleIntrospection: ModuleIntrospection.sec1m1Introspection
 
     property int status: errCalEntity.ACT_Status
