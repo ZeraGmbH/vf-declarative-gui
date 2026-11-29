@@ -16,11 +16,11 @@ import LineSeriesFiller 1.0
 
 Item {
     id: root
-    property var graphHeight
-    property var graphWidth
+    property real graphHeight
+    property real graphWidth
     property int parStartStop
 
-    readonly property var recorderEntity: VeinEntity.getEntity("RecorderModule1")
+    readonly property QtObject recorderEntity: VeinEntity.getEntity("RecorderModule1")
 
     readonly property var voltageComponentsAC: ["ACT_RMSPN1", "ACT_RMSPN2", "ACT_RMSPN3"]
     readonly property var currentComponentsAC: ["ACT_RMSPN4", "ACT_RMSPN5", "ACT_RMSPN6"]
@@ -134,7 +134,7 @@ Item {
                 checked: GC.showCurvePhaseOne
                 onCheckedChanged:
                     checkCombo = checked
-                property var checkCombo: GC.showCurvePhaseOne
+                property bool checkCombo: GC.showCurvePhaseOne
                 onCheckComboChanged:
                     GC.setPhaseOne(checked)
             }
@@ -147,7 +147,7 @@ Item {
                 checked: GC.showCurvePhaseTwo
                 onCheckStateChanged:
                     checkCombo = checked
-                property var checkCombo: GC.showCurvePhaseTwo
+                property bool checkCombo: GC.showCurvePhaseTwo
                 onCheckComboChanged:
                     GC.setPhaseTwo(checked)
             }
@@ -160,7 +160,7 @@ Item {
                 checked: GC.showCurvePhaseThree
                 onCheckStateChanged:
                     checkCombo = checked
-                property var checkCombo: GC.showCurvePhaseThree
+                property bool checkCombo: GC.showCurvePhaseThree
                 onCheckComboChanged:
                     GC.setPhaseThree(checked)
             }
@@ -173,7 +173,7 @@ Item {
                 checked: GC.showCurveSum
                 onCheckStateChanged:
                     checkCombo = checked
-                property var checkCombo: GC.showCurveSum
+                property bool checkCombo: GC.showCurveSum
                 onCheckComboChanged:
                     GC.setSum(checked)
             }
