@@ -110,7 +110,7 @@ Window {
                 return VeinEntity.getEntity("_System").Session
             });
         }
-        function onSigStateChanged(t_state) {
+        function onSigStateChanged(t_state : int) {
             if (t_state === VeinEntity.VQ_IDLE)
                 handleSessionLeave()
             else if (t_state === VeinEntity.VQ_LOADED)
@@ -252,7 +252,7 @@ Window {
             }
             onCountActiveSourcesChanged: updateSourceView()
 
-            function appendItem(title, iconBase, qmlFileBase, isRunningItem = neverRunHelper) {
+            function appendItem(title : string, iconBase : string, qmlFileBase : string, isRunningItem = neverRunHelper) {
                 var iconPath = "qrc:/data/staticdata/resources/"
                 var iconDark = iconPath + iconBase
                 var iconLight = iconDark.replace('.png', '_light.png')
@@ -330,7 +330,7 @@ Window {
                 function onSigCloseViewRequest() {
                     pageViewLoader.pageVisible = false
                 }
-                function onSigPageSelected(pageSource) {
+                function onSigPageSelected(pageSource : string) {
                     pageLoader.source = pageSource
                 }
             }
