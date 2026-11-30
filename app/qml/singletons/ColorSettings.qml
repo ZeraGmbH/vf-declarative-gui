@@ -10,7 +10,7 @@ Item {
     /////////////////////////////////////////////////////////////////////////////
     // public
 
-    function setMaterialTheme(theme) {
+    function setMaterialTheme(theme : int) {
         ZTC.materialTheme = theme
         Settings.setOption("material_theme", theme)
     }
@@ -38,7 +38,7 @@ Item {
         return colorTable
     }
 
-    function getColorByIndexWithReference(rangIndex) { // Index starts on 1!!!
+    function getColorByIndexWithReference(rangIndex : int) { // Index starts on 1!!!
         let channelName = ModuleIntrospection.rangeIntrospection.ComponentInfo["PAR_Channel"+rangIndex+"Range"].ChannelName;
         if(MeasChannelInfo.rangeGroupRef.indexOf(channelName) >= 0)
             return groupColorReference
@@ -46,21 +46,21 @@ Item {
     }
 
     property real currentBrightness: getCurrentBrightness(ZTC.isDarkTheme)
-    function setCurrentBrightness(brightness, isDarkTheme) {
+    function setCurrentBrightness(brightness : double, isDarkTheme : bool) {
         currentBrightness = brightness
         let settingsKey = isDarkTheme ? "currentBrightness" : "currentBrightnessLight"
         Settings.setOption(settingsKey, brightness)
         brightnessChangeCount++
     }
     property real whiteBrightness: getWhiteBrightness(ZTC.isDarkTheme)
-    function setWhiteBrightness(brightness, isDarkTheme) {
+    function setWhiteBrightness(brightness : double, isDarkTheme : bool) {
         whiteBrightness = brightness
         let settingsKey = isDarkTheme ? "whiteBrightness" : "whiteBrightnessLight"
         Settings.setOption(settingsKey, brightness)
         brightnessChangeCount++
     }
     property real blackBrightness: getBlackBrightness(ZTC.isDarkTheme)
-    function setBlackBrightness(brightness, isDarkTheme) {
+    function setBlackBrightness(brightness : double, isDarkTheme : bool) {
         blackBrightness = brightness
         let settingsKey = isDarkTheme ? "blackBrightness" : "blackBrightnessLight"
         Settings.setOption(settingsKey, brightness)
@@ -72,7 +72,7 @@ Item {
         setBlackBrightness(getDefaultBlackBrightness(ZTC.isDarkTheme), ZTC.isDarkTheme)
     }
 
-    function getDefaultColor(colorIdx, channel, isDarkTheme) {
+    function getDefaultColor(colorIdx : int, channel : int, isDarkTheme : bool) {
         let dummy = brightnessChangeCount // trigger on change
         function colorCurrent(baseColor) {
             return Qt.lighter(baseColor, getCurrentBrightness(isDarkTheme))
@@ -121,13 +121,13 @@ Item {
     }
     readonly property int colorSetCount: 7
 
-    function setSystemColorByIndex(index, color, isDarkTheme) {
+    function setSystemColorByIndex(index : int, color : color, isDarkTheme : bool) {
         let settingsKey = isDarkTheme ? arrayJsonColorNames[index] : arrayJsonColorNamesLight[index]
         Settings.setOption(settingsKey, color)
         colorChangeCount++
     }
 
-    function setSystemDefaultColors(defaultEntry, isDarkTheme) {
+    function setSystemDefaultColors(defaultEntry : int, isDarkTheme : bool) {
         for(let index=0; index<initialColorTable.length; ++index)
             setSystemColorByIndex(index, getDefaultColor(defaultEntry, index, isDarkTheme), isDarkTheme)
     }
@@ -144,7 +144,7 @@ Item {
 
     property int colorChangeCount: 0
     property int brightnessChangeCount: 0
-    function getInitialColorByIndex(idx) {
+    function getInitialColorByIndex(idx : int) {
         let dummy = colorChangeCount // refresh on change
         let settingsKey = ZTC.isDarkTheme ? arrayJsonColorNames[idx] : arrayJsonColorNamesLight[idx]
         return Settings.getOption(settingsKey, initialColorTable[idx])
@@ -169,9 +169,9 @@ Item {
         "colorUAux1Light",   // 7
         "colorIAux1Light"]  // 8
 
-    function getDefaultCurrentBrightness(isDarkTheme) { return isDarkTheme ? 1.75 : 0.63 }
-    function getDefaultWhiteBrightness(isDarkTheme) { return isDarkTheme ? 0.7 : 0.1 }
-    function getDefaultBlackBrightness(isDarkTheme) { return isDarkTheme ? 35 : 1 }
+    function getDefaultCurrentBrightness(isDarkTheme : bool) { return isDarkTheme ? 1.75 : 0.63 }
+    function getDefaultWhiteBrightness(isDarkTheme : bool) { return isDarkTheme ? 0.7 : 0.1 }
+    function getDefaultBlackBrightness(isDarkTheme : bool) { return isDarkTheme ? 35 : 1 }
 
     readonly property string baseBlue:   "#EE0092ff"
     readonly property string baseBrown:  "#EE9b5523"
@@ -200,15 +200,15 @@ Item {
         return [ baseRed, baseYellow, baseBlue, colorCurrent(baseRed), colorCurrent(baseYellow), colorCurrent(baseBlue), colorBlack(baseBlack), colorCurrent(baseBlack2) ]
     }
 
-    function getCurrentBrightness(isDarkTheme) {
+    function getCurrentBrightness(isDarkTheme : bool) {
         let settingsKey = isDarkTheme ? "currentBrightness" : "currentBrightnessLight"
         return parseFloat(Settings.getOption(settingsKey, getDefaultCurrentBrightness(isDarkTheme)))
     }
-    function getWhiteBrightness(isDarkTheme) {
+    function getWhiteBrightness(isDarkTheme : bool) {
         let settingsKey = isDarkTheme ? "whiteBrightness" : "whiteBrightnessLight"
         return parseFloat(Settings.getOption(settingsKey, getDefaultWhiteBrightness(isDarkTheme)))
     }
-    function getBlackBrightness(isDarkTheme) {
+    function getBlackBrightness(isDarkTheme : bool) {
         let settingsKey = isDarkTheme ? "blackBrightness" : "blackBrightnessLight"
         return parseFloat(Settings.getOption(settingsKey, getDefaultBlackBrightness(isDarkTheme)))
     }
