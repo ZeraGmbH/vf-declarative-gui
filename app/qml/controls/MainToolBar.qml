@@ -254,31 +254,31 @@ ToolBar {
             Layout.preferredWidth: standardButtonWidth
             font.pointSize: pointSize
             text: FAQH.strToGlyph("fa_info_circle")
+
             highlighted: root.layoutStackObj.currentIndex === GC.layoutStackEnum.layoutStatusIndex
             readonly property bool schnubbelInserted: GC.entityInitializationDone ? VeinEntity.getEntity("StatusModule1").INF_Schnubbel === 1 : false
-            Material.foreground: { // Note: highligted overrifdes Material.foreground
-                var _opacity = 1
-                var _color = ZTC.primaryTextColor
-                if (!adjState.adjusted) {
-                    if (schnubbelInserted)
-                        _color = blinker.show ? Material.Blue : Material.Red
-                    else {
-                        if (!highlighted)
-                            _opacity = blinker.show ? 1 : 0
-                        _color = Material.Red
-                    }
-                }
-                else if (schnubbelInserted)
-                    _color = blinker.show ? Material.Blue : ZTC.primaryTextColor
+            readonly property bool needsBlinking: !adjState.adjusted || schnubbelInserted
+            readonly property bool bothBlinking: !adjState.adjusted && schnubbelInserted
 
-                infoButton.opacity = _opacity
-                return _color
+            Material.foreground: { // Note: highligted overrifdes Material.foreground
+                if (!needsBlinking)
+                    return ZTC.primaryTextColor
+                if (bothBlinking)
+                    return blinker.show ? Material.Blue : Material.Red
+                if (!adjState.adjusted)
+                    return Material.Red
+                return Material.Blue
+            }
+            opacity: {
+                if (!needsBlinking || bothBlinking)
+                    return 1
+                return blinker.show ? 1 : 0
             }
             Timer {
                 id: blinker
                 interval: 300
                 repeat: true
-                running: true
+                running: infoButton.needsBlinking
                 property bool show: true
                 onTriggered: {
                     show = !show
