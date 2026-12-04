@@ -8,22 +8,28 @@ Item {
     // that all QML consumers of the same entity share one parse result. The
     // string grows unbounded during continuous measurements, so parsing it
     // over and over is expensive on slow targets.
-    property var cache: [] // [{entity, raw, parsed}], at most 8 entries
+    // Note: the store must be a plain JS object - mutating it while a
+    // dependent binding is being evaluated must not write to a QObject
+    // property (the engine treats that as a binding loop). Callers keep a
+    // direct dependency on entity.ACT_MulResult, so cache updates need no
+    // invalidation of their own.
+    property var cache: ({entries: []})
 
     function getMulResults(entity) {
         let raw = entity.ACT_MulResult
-        for(let i = 0; i < cache.length; ++i) {
-            if(cache[i].entity === entity) {
-                if(cache[i].raw === raw)
-                    return cache[i].parsed // unchanged since the last parse
-                cache[i] = {entity: entity, raw: raw, parsed: JSON.parse(raw)}
-                return cache[i].parsed
+        let entries = cache.entries
+        for(let i = 0; i < entries.length; ++i) {
+            if(entries[i].entity === entity) {
+                if(entries[i].raw === raw)
+                    return entries[i].parsed // unchanged since the last parse
+                entries[i] = {entity: entity, raw: raw, parsed: JSON.parse(raw)}
+                return entries[i].parsed
             }
         }
-        if(cache.length >= 8)
-            cache = [] // make room (rare); re-evaluates dependent bindings once
+        if(entries.length >= 8)
+            cache.entries = [] // make room (rare)
         let parsed = JSON.parse(raw)
-        cache.push({entity: entity, raw: raw, parsed: parsed})
+        cache.entries.push({entity: entity, raw: raw, parsed: parsed})
         return parsed
     }
 }
