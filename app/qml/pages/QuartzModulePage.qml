@@ -8,6 +8,7 @@ import GlobalConfig 1.0
 import ModuleIntrospection 1.0
 import ZeraComponents 1.0
 import FontAwesomeHash 1.0
+import MulResultCache 1.0
 
 import "../controls/error_comparison_common"
 import "../controls/error_comparison_params"
@@ -97,7 +98,7 @@ Item {
                 }
                 MultipleErrorView {
                     id: multipleErrorView
-                    jsonResults: JSON.parse(root.errCalEntity.ACT_MulResult)
+                    jsonResults: MulResultCache.getMulResults(errCalEntity)
                     digitsTotal: GC.digitsTotal
                     decimalPlaces: GC.decimalPlaces
                     resultUnit: errCalEntity.PAR_ResultUnit

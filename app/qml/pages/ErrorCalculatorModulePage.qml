@@ -8,6 +8,7 @@ import FunctionTools 1.0
 import ZeraComponents 1.0
 import ZeraVeinComponents 1.0
 import FontAwesomeHash 1.0
+import MulResultCache 1.0
 
 import "../controls/error_comparison_common"
 import "../controls/error_comparison_params"
@@ -100,7 +101,7 @@ Rectangle {
                     anchors.left: parent.left
                     anchors.leftMargin: GC.standardTextHorizMargin
                     id: multipleErrorView
-                    jsonResults: JSON.parse(root.errCalEntity.ACT_MulResult)
+                    jsonResults: MulResultCache.getMulResults(errCalEntity)
                     digitsTotal: GC.digitsTotal
                     decimalPlaces: GC.decimalPlaces
                     resultColumns: 4

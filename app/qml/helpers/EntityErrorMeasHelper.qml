@@ -1,6 +1,7 @@
 import QtQuick 2.14
 import GlobalConfig 1.0
 import VeinEntity 1.0
+import MulResultCache 1.0
 
 Item {
     readonly property bool hasSEC1: GC.entityInitializationDone && VeinEntity.hasEntity("SEC1Module1")
@@ -54,7 +55,7 @@ Item {
         let pass = false
         let evalDone = false
         if(entity.hasComponent('ACT_MulResult')) {
-            let jsonResults = JSON.parse(entity.ACT_MulResult)
+            let jsonResults = MulResultCache.getMulResults(entity)
             if(jsonResults.values.length > 1) {
                 pass = jsonResults.countPass === jsonResults.values.length
                 evalDone = true
