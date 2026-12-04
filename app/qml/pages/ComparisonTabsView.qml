@@ -101,24 +101,115 @@ BaseTabPage {
         }
     }
 
+    // Page loaders (merge with page components?)
+    Component {
+        id: pagePulseLoaderDef
+        Loader {
+            active: false
+            asynchronous: true
+            sourceComponent: pagePulse
+            SwipeView.onIsCurrentItemChanged: {
+                if(SwipeView.isCurrentItem && !active)
+                    active = true
+            }
+            onLoaded: {
+                console.info("Meter test page loaded")
+                tryLoadNext()
+            }
+        }
+    }
+    Component {
+        id: pagePulseEnergyLoaderDef
+        Loader {
+            active: false
+            asynchronous: true
+            sourceComponent: pagePulseEnergy
+            SwipeView.onIsCurrentItemChanged: {
+                if(SwipeView.isCurrentItem && !active)
+                    active = true
+            }
+            onLoaded: {
+                console.info("Energy comparison page loaded")
+                tryLoadNext()
+            }
+        }
+    }
+    Component {
+        id: pageEnergyLoaderDef
+        Loader {
+            active: false
+            asynchronous: true
+            sourceComponent: pageEnergy
+            SwipeView.onIsCurrentItemChanged: {
+                if(SwipeView.isCurrentItem && !active)
+                    active = true
+            }
+            onLoaded: {
+                console.info("Energy register page loaded")
+                tryLoadNext()
+            }
+        }
+    }
+    Component {
+        id: pagePowerLoaderDef
+        Loader {
+            active: false
+            asynchronous: true
+            sourceComponent: pagePower
+            SwipeView.onIsCurrentItemChanged: {
+                if(SwipeView.isCurrentItem && !active)
+                    active = true
+            }
+            onLoaded: {
+                console.info("Power register page loaded")
+                tryLoadNext()
+            }
+        }
+    }
+
+    property var pageLoaders: [] // in display order
+
     // create tabs/pages dynamic
     Component.onCompleted: {
+        pageLoaders = []
         if(errMeasHelper.hasSEC1) {
             tabBar.addItem(tabPulse.createObject(tabBar))
-            swipeView.addItem(pagePulse.createObject(swipeView))
+            pageLoaders.push(pagePulseLoaderDef.createObject(swipeView))
         }
         if(errMeasHelper.hasSEC1_2) {
             tabBar.addItem(tabPulseEnergy.createObject(tabBar))
-            swipeView.addItem(pagePulseEnergy.createObject(swipeView))
+            pageLoaders.push(pagePulseEnergyLoaderDef.createObject(swipeView))
         }
         if(errMeasHelper.hasSEM1) {
             tabBar.addItem(tabEnergy.createObject(tabBar))
-            swipeView.addItem(pageEnergy.createObject(swipeView))
+            pageLoaders.push(pageEnergyLoaderDef.createObject(swipeView))
         }
         if(errMeasHelper.hasSPM1) {
             tabBar.addItem(tabPower.createObject(tabBar))
-            swipeView.addItem(pagePower.createObject(swipeView))
+            pageLoaders.push(pagePowerLoaderDef.createObject(swipeView))
+        }
+
+        var idx = getLastTabSelected()
+        if(idx >= pageLoaders.length)
+            idx = 0
+        if(pageLoaders.length) {
+            pageLoaders[idx].active = true // show initial tab as fast as possible
+            nextTabIdxToLoad = calcNextPageLoaderIdx(idx)
+            toActivateLeft = pageLoaders.length - 1
         }
         finishInit()
+    }
+
+    function calcNextPageLoaderIdx(currIdx) {
+        return (currIdx + 1) % pageLoaders.length
+    }
+    property int nextTabIdxToLoad: 0
+    property int toActivateLeft: 0
+    function tryLoadNext() {
+        if(toActivateLeft > 0) {
+            pageLoaders[nextTabIdxToLoad].active = true
+            nextTabIdxToLoad = calcNextPageLoaderIdx(nextTabIdxToLoad)
+            --toActivateLeft
+        }
     }
 }
