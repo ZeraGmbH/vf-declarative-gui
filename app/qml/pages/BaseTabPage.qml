@@ -26,12 +26,13 @@ Item {
         swipeView.setCurrentIndex(lastTabSelected)
         if(lastTabSelected)
             initTimer.start() // hide the page during the initial swipe to the persisted tab
-        else {
-            initialized = true
-            tabBar.currentItem.forceActiveFocus() // for arrow key navigation
-        }
+        else
+            doFinalInitSteps()
     }
-
+    function doFinalInitSteps() {
+        initialized = true
+        tabBar.currentItem.forceActiveFocus() // for arrow key navigation
+    }
     TabBar {
         id: tabBar
         anchors { top: root.top; left: root.left; right: root.right }
@@ -57,8 +58,7 @@ Item {
         id: initTimer
         interval: 250
         onTriggered: {
-            initialized = true
-            tabBar.currentItem.forceActiveFocus() // for arrow key navigation
+            doFinalInitSteps()
         }
     }
 }
