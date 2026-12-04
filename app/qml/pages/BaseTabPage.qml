@@ -24,7 +24,12 @@ Item {
         if(lastTabSelected >= swipeView.count)
             lastTabSelected = 0
         swipeView.setCurrentIndex(lastTabSelected)
-        initTimer.start()
+        if(lastTabSelected)
+            initTimer.start() // hide the page during the initial swipe to the persisted tab
+        else {
+            initialized = true
+            tabBar.currentItem.forceActiveFocus() // for arrow key navigation
+        }
     }
 
     TabBar {
