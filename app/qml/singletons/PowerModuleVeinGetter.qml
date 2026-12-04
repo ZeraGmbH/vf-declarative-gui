@@ -49,4 +49,16 @@ Item {
 
         return undefined
     }
+    function mapPowerModuleEntityToIntrospection(entity) {
+        if(!entity || !GC.entityInitializationDone)
+            return undefined
+
+        let id = entity.entityId()
+        for(let handledInGuiIdx = 0; handledInGuiIdx < powerModulesHandledInGUI.length; ++handledInGuiIdx) {
+            let name = powerModulesHandledInGUI[handledInGuiIdx]
+            if(VeinEntity.hasEntity(name) && VeinEntity.getEntity(name).entityId() === id)
+                return powerModuleIntrospectionInGUI[handledInGuiIdx]
+        }
+        return undefined
+    }
 }

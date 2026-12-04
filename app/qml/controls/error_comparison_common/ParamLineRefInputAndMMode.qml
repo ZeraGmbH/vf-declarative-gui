@@ -56,7 +56,7 @@ Loader {
         MeasModeCombo {
             model: measModeModel
             entity: VeinEntity.getEntityById(logicalParent.errCalEntity["ACT_PowerModuleEntityId"])
-            entityIntrospection: JSON.parse(entity.INF_ModuleInterface)
+            entityIntrospection: PwrModVeinGetter.mapPowerModuleEntityToIntrospection(entity)
 
             anchors.right: parent.right
             width: parent.width*col3Width

@@ -26,7 +26,10 @@ Item {
     property var validatorUpperLimit
     property var validatorLowerLimit
     readonly property QtObject powerModuleEntity: VeinEntity.getEntityById(logicalParent.errCalEntity["ACT_PowerModuleEntityId"])
-    readonly property var measModeModel: JSON.parse(powerModuleEntity.INF_ModuleInterface).ComponentInfo.PAR_MeasuringMode.Validation.Data
+    readonly property var measModeModel: {
+        let introspection = PwrModVeinGetter.mapPowerModuleEntityToIntrospection(powerModuleEntity)
+        return introspection ? introspection.ComponentInfo.PAR_MeasuringMode.Validation.Data : []
+    }
     readonly property bool canChangeRefInputOrMMode: validatorRefInput.Data.length > 1 || measModeModel.length > 1
     readonly property int rowsDisplayed: {
         let baseRows = 6
