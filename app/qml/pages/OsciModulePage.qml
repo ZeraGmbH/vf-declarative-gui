@@ -125,7 +125,9 @@ Item {
                 anchors.topMargin: -27
                 anchors.bottomMargin: -45
                 antialiasing: false
-                backgroundColor: "transparent" // workaround overlap on small pinch
+                // An opaque background is required: a transparent chart
+                // background forces a full redraw of the chart on WebGL
+                backgroundColor: ZTC.backgroundColor
                 legend.visible:false
                 legend.width: 0
                 legend.height: 0
