@@ -6,7 +6,6 @@ import ZeraTranslation  1.0
 import ZeraTranslationBackend 1.0
 import GlobalConfig 1.0
 import FontAwesomeHash 1.0
-import AppStarterForWebGLSingleton 1.0
 import SessionState 1.0
 import ZeraComponents 1.0
 import "../controls/error_comparison_common"

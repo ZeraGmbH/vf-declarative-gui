@@ -3,7 +3,6 @@ import QtCharts 2.0
 import QtQuick.Layouts 1.3
 import QtQuick.Controls 2.0
 import QtQuick.Controls.Material 2.0
-import AppStarterForWebGLSingleton 1.0
 import ZeraTranslation  1.0
 import ZeraLocale 1.0
 import ZeraThemeConfig 1.0
