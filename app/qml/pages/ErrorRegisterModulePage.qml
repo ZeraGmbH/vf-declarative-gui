@@ -207,7 +207,7 @@ Item {
                     id: graphicsWindow
                     text: FAQH.strToGlyph("fa_chevron_up")
                     font.pointSize: pointSize
-                    visible: SessionState.emobSession && !ASWGL.isServer
+                    visible: SessionState.emobSession
                     highlighted: multiSwipe.currentIndex !== 0
                     onClicked: {
                         multiSwipe.currentIndex = !multiSwipe.currentIndex
