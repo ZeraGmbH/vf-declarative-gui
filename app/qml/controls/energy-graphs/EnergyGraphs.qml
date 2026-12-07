@@ -321,6 +321,7 @@ Item {
                 axisY: axisYPowerItem.valueAxis
                 color: SessionState.dcSession ? CS.colorUAux1 : CS.colorUL1
                 visible: GC.showCurvePhaseOne || SessionState.dcSession
+                useOpenGL: true
                 LineSeriesFiller {
                     lineSeries: powerLineSeriesL1
                     entityId: SessionState.dcSession ? 1073 : 1070
@@ -336,6 +337,7 @@ Item {
                 axisY: axisYPowerItem.valueAxis
                 color: CS.colorUL2
                 visible: GC.showCurvePhaseTwo && !SessionState.dcSession
+                useOpenGL: true
                 LineSeriesFiller {
                     lineSeries: powerLineSeriesL2
                     entityId: 1070
@@ -351,6 +353,7 @@ Item {
                 axisY: axisYPowerItem.valueAxis
                 color: CS.colorUL3
                 visible: GC.showCurvePhaseThree && !SessionState.dcSession
+                useOpenGL: true
                 LineSeriesFiller {
                     lineSeries: powerLineSeriesL3
                     entityId: 1070
@@ -366,6 +369,7 @@ Item {
                 axisY: axisYPowerItem.valueAxis
                 color: ZTC.primaryTextColor
                 visible: GC.showCurveSum && !SessionState.dcSession
+                useOpenGL: true
                 LineSeriesFiller {
                     lineSeries: powerLineSeriesSum
                     entityId: 1070
@@ -485,6 +489,7 @@ Item {
                 axisY: axisYLeftItem.valueAxis
                 color: CS.colorUL1
                 visible: GC.showCurvePhaseOne && !SessionState.dcSession
+                useOpenGL: true
                 LineSeriesFiller {
                     lineSeries: lineSeriesUL1
                     entityId: 1040
@@ -503,6 +508,7 @@ Item {
                 axisY: axisYLeftItem.valueAxis
                 color: CS.colorUL2
                 visible: GC.showCurvePhaseTwo && !SessionState.dcSession
+                useOpenGL: true
                 LineSeriesFiller {
                     lineSeries: lineSeriesUL2
                     entityId: 1040
@@ -521,6 +527,7 @@ Item {
                 axisY: axisYLeftItem.valueAxis
                 color: CS.colorUL3
                 visible: GC.showCurvePhaseThree && !SessionState.dcSession
+                useOpenGL: true
                 LineSeriesFiller {
                     lineSeries: lineSeriesUL3
                     entityId: 1040
@@ -538,6 +545,7 @@ Item {
                 axisX: axisX
                 axisYRight: axisYRightItem.valueAxis
                 color: CS.colorIL1
+                useOpenGL: true
                 LineSeriesFiller {
                     lineSeries: lineSeriesIL1
                     entityId: 1040
@@ -556,6 +564,7 @@ Item {
                 axisX: axisX
                 axisYRight: axisYRightItem.valueAxis
                 color: CS.colorIL2
+                useOpenGL: true
                 LineSeriesFiller {
                     lineSeries: lineSeriesIL2
                     entityId: 1040
@@ -574,6 +583,7 @@ Item {
                 axisX: axisX
                 axisYRight: axisYRightItem.valueAxis
                 color: CS.colorIL3
+                useOpenGL: true
                 LineSeriesFiller {
                     lineSeries: lineSeriesIL3
                     entityId: 1040
@@ -592,6 +602,7 @@ Item {
                 axisX: axisX
                 axisY: axisYLeftItem.valueAxis
                 color: CS.colorUAux1
+                useOpenGL: true
                 LineSeriesFiller {
                     lineSeries: lineSeriesUauxDC
                     entityId: 1060
@@ -610,6 +621,7 @@ Item {
                 axisX: axisX
                 axisYRight: axisYRightItem.valueAxis
                 color: CS.colorIAux1
+                useOpenGL: true
                 LineSeriesFiller {
                     lineSeries: lineSeriesIauxDC
                     entityId: 1060
