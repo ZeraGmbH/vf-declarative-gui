@@ -46,6 +46,13 @@ private:
     QList<TimestampData> m_cache;
     QList<TimestampData> m_reducedCache;
 
+    // Number of recorder entries requested so far (request sent, result not necessarily applied yet).
+    // ACT_Points may arrive several times before an RPC result is applied; the next request must
+    // then only cover entries beyond this value instead of starting again at the cache size,
+    // otherwise the same points are requested and appended twice.
+    int m_pointsRequested = 0;
+    int m_reducedPointsRequested = 0;
+
     VeinStorage::AbstractComponentPtr m_entryCountComponent;
     VeinStorage::AbstractComponentPtr m_entryStartStopComponent;
     VeinStorage::AbstractComponentPtr m_entryVeinSessionNameComponent;

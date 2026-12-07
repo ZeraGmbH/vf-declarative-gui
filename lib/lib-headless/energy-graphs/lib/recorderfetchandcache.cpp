@@ -51,8 +51,15 @@ void RecorderFetchAndCache::onRecorderEntryCountChange(QVariant value)
         qWarning("RecorderFetchAndCache::onRecorderEntryCountChange: cannot convert value");
         return;
     }
+    // The cache can lag behind the recorder: a previous request may still be running when
+    // ACT_Points changes again. Request everything from the first entry that is neither
+    // cached nor already covered by a pending request.
+    if (newCount <= m_pointsRequested)
+        return;
+    const int startingPoint = qMax(int(m_cache.size()), m_pointsRequested);
+    m_pointsRequested = newCount;
     QVariantMap parameters;
-    parameters.insert("p_startingPoint", int(m_cache.size()));
+    parameters.insert("p_startingPoint", startingPoint);
     parameters.insert("p_endingPoint", newCount);
     TaskTemplatePtr task = TaskClientRPCInvoker::create(recorderEntityId,
                                                         "RPC_ReadRecordedValues", parameters,
@@ -72,8 +79,12 @@ void RecorderFetchAndCache::onRecorderEntryCountReducedChange(QVariant value)
         qWarning("RecorderFetchAndCache::onRecorderEntryCountChange: cannot convert value");
         return;
     }
+    if (newCount <= m_reducedPointsRequested)
+        return;
+    const int startingPoint = qMax(int(m_reducedCache.size()), m_reducedPointsRequested);
+    m_reducedPointsRequested = newCount;
     QVariantMap parameters;
-    parameters.insert("p_startingPoint", int(m_reducedCache.size()));
+    parameters.insert("p_startingPoint", startingPoint);
     parameters.insert("p_endingPoint", newCount);
     TaskTemplatePtr taskInterpolatedRpc = TaskClientRPCInvoker::create(recorderEntityId,
                                                                        "RPC_GetRecordedValuesReduced2", parameters,
@@ -148,15 +159,14 @@ const QList<RecorderFetchAndCache::TimestampData> &RecorderFetchAndCache::getRed
 
 void RecorderFetchAndCache::appendInterpolatedData(const QJsonObject &values)
 {
+    // The request already covers every entry beyond m_reducedCache (see
+    // onRecorderEntryCountReducedChange): append the whole response. The previous
+    // "skip already cached" logic dropped all updates whenever a response was
+    // smaller than the cache, so the reduced cache stalled after its first batch.
     if(values.isEmpty())
         return;
-    if (values.size() <= m_reducedCache.size())
-        return;
 
-    auto iterTimestamp = values.constBegin();
-    std::advance(iterTimestamp, m_reducedCache.size());
-
-    for (; iterTimestamp != values.constEnd(); ++iterTimestamp) {
+    for (auto iterTimestamp = values.constBegin(); iterTimestamp != values.constEnd(); ++iterTimestamp) {
         int timestamp = iterTimestamp.key().toInt();
 
         const QJsonObject entitiesDataJson = iterTimestamp.value().toObject();
@@ -183,6 +193,8 @@ void RecorderFetchAndCache::appendInterpolatedData(const QJsonObject &values)
 
 void RecorderFetchAndCache::clearCache()
 {
+    m_pointsRequested = 0;
+    m_reducedPointsRequested = 0;
     if(!m_reducedCache.isEmpty())
         m_reducedCache.clear();
     if(!m_cache.isEmpty()) {

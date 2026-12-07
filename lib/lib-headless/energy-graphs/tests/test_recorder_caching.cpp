@@ -96,6 +96,34 @@ void test_recorder_caching::twoValuesRecorded()
     QCOMPARE(cacheClearSpy.count(), 0);
 }
 
+void test_recorder_caching::noDuplicateValuesWhenRpcOverlaps()
+{
+    startStopRecording(true);
+    QSignalSpy cacheAddSpy(RecorderFetchAndCache::getInstance(), &RecorderFetchAndCache::sigNewValuesAdded);
+    // Fire two recording cycles without letting the event loop complete the
+    // first RPC in between: both ACT_Points change handlers run before the
+    // first RPC result has been applied to the cache. Without protection the
+    // second request is created with a stale starting point and its result
+    // would be appended on top of points the cache already holds.
+    fireActualValues();
+    triggerDftModuleSigMeasuring();
+    fireActualValues();
+    triggerDftModuleSigMeasuring();
+    TimeMachineObject::feedEventLoop();
+    TimeMachineForTest::getInstance()->processTimers(2000);
+    TimeMachineObject::feedEventLoop();
+
+    QList<RecorderFetchAndCache::TimestampData> values = RecorderFetchAndCache::getInstance()->getData();
+    QCOMPARE(values.size(), 2);
+    QVERIFY(values[0].msSinceStart <= values[1].msSinceStart);
+    // Each batch must be signalled exactly once, covering disjoint index ranges.
+    QCOMPARE(cacheAddSpy.count(), 2);
+    QCOMPARE(cacheAddSpy[0][0].toInt(), 0);
+    QCOMPARE(cacheAddSpy[0][1].toInt(), 1);
+    QCOMPARE(cacheAddSpy[1][0].toInt(), 1);
+    QCOMPARE(cacheAddSpy[1][1].toInt(), 2);
+}
+
 void test_recorder_caching::OneValueRecordedOnSessionChange()
 {
     m_testRunner->start(":/mt310s2-emob-session-dc.json");

@@ -18,6 +18,7 @@ private slots:
     void initialIsEmpty();
     void oneValueRecorded();
     void twoValuesRecorded();
+    void noDuplicateValuesWhenRpcOverlaps();
     void OneValueRecordedOnSessionChange();
 
     void cacheRemainsOnStop();
