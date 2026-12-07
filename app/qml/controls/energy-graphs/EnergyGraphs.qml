@@ -229,7 +229,7 @@ Item {
             id: chartViewPower
             height: verticalFlickable.chartsHeight
             width: root.graphWidth
-            antialiasing: true
+            antialiasing: false
             theme: ZTC.isDarkTheme ? ChartView.ChartThemeDark : ChartView.ChartThemeLight
             legend.visible: false
             margins {right: root.graphWidth * 0.067; left: root.graphWidth * 0.004; top: 0; bottom: 0}
@@ -384,7 +384,7 @@ Item {
             height: phasesLoader.active ? root.graphHeight / 2 - phasesLoader.height : root.graphHeight / 2
             width: root.graphWidth
             anchors.top: chartViewPower.bottom
-            antialiasing: true
+            antialiasing: false
             theme: ZTC.isDarkTheme ? ChartView.ChartThemeDark : ChartView.ChartThemeLight
             legend.visible: false
             margins {right: 0; left: 0; top: 0; bottom: 0}
