@@ -115,15 +115,15 @@ Item {
         }
 
         delegate: Item {
+            id: osciItem
             x: leftRightOffset
             height: pinchArea.pinchScale * root.height/3
             width: root.plotWidth
             ChartView {
                 id: chartView
                 anchors.fill: parent
-                // lots of trials - hope they won't change ChartView too much in future releases..
-                anchors.topMargin: -27
-                anchors.bottomMargin: -45
+                anchors.topMargin: -15
+                anchors.bottomMargin: -30
                 antialiasing: false
                 // An opaque background is required: a transparent chart
                 // background forces a full redraw of the chart on WebGL
