@@ -79,7 +79,7 @@ Item {
                         readonly property int cycleDurationMs: 1000
                         readonly property int shotsPerSecond: 10
                         interval: cycleDurationMs / shotsPerSecond
-                        running: !ASWGL.isServer && logicalParent.status & logicalParent.statusHolder.started
+                        running: logicalParent.status & logicalParent.statusHolder.started
                         repeat: true
                         onTriggered: {
                             var xVal = sqareWaveImage.x
