@@ -65,6 +65,7 @@ Item {
                 width: root.width/7
                 clip: true
                 Image {
+                    id: sqareWaveImage
                     source: ZTC.isDarkTheme ?
                                 "qrc:/data/staticdata/resources/Ready.svg" :
                                 "qrc:/data/staticdata/resources/Ready-for-light-theme.svg"
@@ -73,17 +74,19 @@ Item {
                     height: parent.height
                     width: parent.width*2
 
-                    SequentialAnimation on x {
+                    Timer {
+                        id: pseudoAnimation // An animation redraws whole scene by 60Hz. Reduce to 10Hz
+                        readonly property int cycleDurationMs: 1000
+                        readonly property int shotsPerSecond: 10
+                        interval: cycleDurationMs / shotsPerSecond
                         running: !ASWGL.isServer && logicalParent.status & logicalParent.statusHolder.started
-                        loops: Animation.Infinite
-                        NumberAnimation {
-                            from: 0
-                            to: -animatedReady.width
-                            duration: 1000
-                        }
-                        NumberAnimation {
-                            to: 0
-                            duration: 0
+                        repeat: true
+                        onTriggered: {
+                            var xVal = sqareWaveImage.x
+                            xVal -= animatedReady.width / (cycleDurationMs/interval)
+                            if (xVal <= -animatedReady.width)
+                                xVal = 0
+                            sqareWaveImage.x = xVal
                         }
                     }
                 }
