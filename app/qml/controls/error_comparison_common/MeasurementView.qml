@@ -1,6 +1,7 @@
 import QtQuick 2.5
 import QtQuick.Layouts 1.3
 import QtQuick.Controls 2.0
+import AppStarterForWebGLSingleton 1.0
 import ZeraTranslation  1.0
 import GlobalConfig 1.0
 import FunctionTools 1.0
@@ -73,7 +74,7 @@ Item {
                     width: parent.width*2
 
                     SequentialAnimation on x {
-                        running: logicalParent.status & logicalParent.statusHolder.started
+                        running: !ASWGL.isServer && logicalParent.status & logicalParent.statusHolder.started
                         loops: Animation.Infinite
                         NumberAnimation {
                             from: 0
@@ -123,7 +124,7 @@ Item {
                     anchors.top: parent.top
                 }
                 SequentialAnimation on animationValue {
-                    running: waitAnimantion.visible
+                    running: !ASWGL.isServer && waitAnimantion.visible
                     loops: Animation.Infinite
                     NumberAnimation {
                         from: 0
