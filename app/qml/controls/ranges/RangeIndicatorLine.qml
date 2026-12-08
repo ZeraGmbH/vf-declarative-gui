@@ -24,10 +24,11 @@ ListView {
 
     property bool visibility: true
     property string invertString: "! "
+    property int invertActiveCount: 0
     Timer {
         id: invertIndicatorTimer
         interval: 500
-        running: true
+        running: invertActiveCount > 0
         repeat: true
         onTriggered: {
             visibility = !visibility
@@ -58,7 +59,14 @@ ListView {
             font.pointSize: smallPointSize
             anchors.verticalCenter: parent.verticalCenter
             readonly property string channelString: Z.tr(ModuleIntrospection.rangeIntrospection.ComponentInfo["PAR_Channel"+parseInt(modelData)+"Range"].ChannelName)
-            text: rangeModule["PAR_InvertPhase%1".arg(modelData)] === 1 ? invertString + channelString : channelString
+            readonly property bool invertActive: rangeModule["PAR_InvertPhase%1".arg(modelData)] === 1
+            onInvertActiveChanged: {
+                if (invertActive)
+                    ++invertActiveCount
+                else
+                    --invertActiveCount
+            }
+            text: invertActive ? invertString + channelString : channelString
             color: CS.getColorByIndexWithReference(modelData)
             font.bold: true
         }
