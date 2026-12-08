@@ -19,6 +19,7 @@ ListView {
     boundsBehavior: Flickable.StopAtBounds
     orientation: ListView.Horizontal
 
+    readonly property bool contentsActive: GC.entityInitializationDone && visible
     readonly property real headerHeight: height * 0.2
     readonly property real headerComboMargin: headerHeight * 0.3
     readonly property real comboHeight: height * 0.6
@@ -64,8 +65,8 @@ ListView {
             horizontal: true
             // TODO:
             // * DC displays too small values: peak / sqrt2
-            nominal: GC.entityInitializationDone ? Number(rangeModule["INF_Channel"+(channelsRow.systemChannelNo)+"ActREJ"]) : 1.0
-            actual: GC.entityInitializationDone ? Number(rangeModule["ACT_Channel"+(channelsRow.systemChannelNo)+"Rms"]) : 1.0
+            nominal: contentsActive ? Number(rangeModule["INF_Channel"+(channelsRow.systemChannelNo)+"ActREJ"]) : 1.0
+            actual: contentsActive ? Number(rangeModule["ACT_Channel"+(channelsRow.systemChannelNo)+"Rms"]) : 1.0
             overshootFactor: Number(rangeModule["INF_Channel"+(channelsRow.systemChannelNo)+"ActOVLREJ"]) / nominal
 
             MouseArea {
