@@ -126,8 +126,8 @@ Item {
                     verticalAlignment: Label.AlignBottom
                     anchors.top: parent.top
                 }
-                SequentialAnimation on animationValue {
-                    running: !ASWGL.isServer && waitAnimantion.visible
+                SequentialAnimation on animationValue { // Timer as pseudoAnimation??
+                    running: waitAnimantion.visible
                     loops: Animation.Infinite
                     NumberAnimation {
                         from: 0
