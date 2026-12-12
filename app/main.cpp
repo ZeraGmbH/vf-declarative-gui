@@ -289,10 +289,13 @@ int main(int argc, char *argv[])
 
     QObject::connect(&app, &QApplication::aboutToQuit, &app, [&]() {
         emit engine.quit();
+        // The cmd event handler system is owned by a std::shared_ptr - detach only, do not delete it
+        evHandler->removeSubsystem(cmdEventHandlerSystem.get());
         evHandler->clearSubsystems();
         evHandler->deleteLater();
         //the qmlengine will delete the qmlApi
         subSystems.removeAll(qmlApi);
+        subSystems.removeAll(cmdEventHandlerSystem.get());
         for(VeinEvent::EventSystem *toDelete : qAsConst(subSystems)) {
             toDelete->deleteLater();
         }
