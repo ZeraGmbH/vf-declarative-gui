@@ -31,7 +31,8 @@ Item {
     }
     function doFinalInitSteps() {
         initialized = true
-        tabBar.currentItem.forceActiveFocus() // for arrow key navigation
+        if (visible)
+            tabBar.currentItem.forceActiveFocus() // for arrow key navigation of tabs
     }
     TabBar {
         id: tabBar
