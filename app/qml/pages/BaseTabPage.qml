@@ -32,7 +32,7 @@ Item {
     function doFinalInitSteps() {
         initialized = true
         if (visible)
-            tabBar.currentItem.forceActiveFocus() // for arrow key navigation of tabs
+            swipeView.currentItem.forceActiveFocus() // for arrow key navigation
     }
     TabBar {
         id: tabBar
@@ -41,8 +41,10 @@ Item {
         currentIndex: swipeView.currentIndex
         visible: tabHeight>0
         onCurrentIndexChanged: {
-            if(initialized)
+            if(initialized) {
                 setLastTabSelected(currentIndex)
+                swipeView.currentItem.forceActiveFocus() // for arrow key navigation
+            }
         }
     }
 
