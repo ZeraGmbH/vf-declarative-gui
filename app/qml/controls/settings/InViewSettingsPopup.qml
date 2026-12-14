@@ -14,4 +14,5 @@ Popup {
     height: rowHeight * (settingsRowCount + 1) * heightMult
     verticalPadding: 0
     horizontalPadding: 0
+    onClosed: parent.forceActiveFocus()
 }
