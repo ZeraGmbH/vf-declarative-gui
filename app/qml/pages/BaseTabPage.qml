@@ -19,6 +19,7 @@ Item {
     function setLastTabSelected(tabNo) {
         GC.setLastTabSelected(tabNo)
     }
+
     function finishInit() {
         var lastTabSelected = getLastTabSelected()
         if(lastTabSelected >= swipeView.count)
@@ -31,9 +32,14 @@ Item {
     }
     function doFinalInitSteps() {
         initialized = true
-        if (visible)
+        setFocus()
+    }
+    function setFocus() {
+        if(visible)
             swipeView.currentItem.forceActiveFocus() // for arrow key navigation
     }
+    onVisibleChanged: setFocus()
+
     TabBar {
         id: tabBar
         anchors { top: root.top; left: root.left; right: root.right }
