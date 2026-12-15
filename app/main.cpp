@@ -40,6 +40,7 @@
 #include <qwtcharts.h>
 #include <declarativejsonitem.h>
 #include <zvkeyboardlayout.h>
+#include <qrcodeitem.h>
 
 static void registerQmlExt(QQmlApplicationEngine &engine)
 {
@@ -51,6 +52,7 @@ static void registerQmlExt(QQmlApplicationEngine &engine)
     ZeraVeinComponents::registerQml(engine);
     QwtCharts::registerQml();
     VectorDiagramQmlRegister::registerQml();
+    qmlRegisterType<QRCodeItem>("QRCode", 1, 0, "QRCodeItem");
     qInfo("External QML dependencies registered.");
 }
 

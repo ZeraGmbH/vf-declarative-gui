@@ -28,6 +28,13 @@ SettingsView {
     readonly property real pointSize: rowHeight * 0.275
 
     Loader {
+        id: webServerInfoPopup
+        asynchronous: true
+        active: false
+        anchors.fill: parent
+        source: "qrc:/qml/controls/settings/WebServerInfoPopup.qml"
+    }
+    Loader {
         id: apiInfoPopup
         asynchronous: true
         active: false
@@ -327,6 +334,19 @@ SettingsView {
                     Layout.fillWidth: true
                     Layout.topMargin: parent.height * 0.1
                     Layout.bottomMargin: Layout.topMargin
+                }
+                ZButton {
+                    id: webServerInfo
+                    text: FAQH.strToGlyph("fa_info_circle")
+                    Layout.fillHeight: true
+                    font.pointSize: pointSize * 1.2
+                    visible: ASWS.run
+                    Layout.preferredWidth: rowHeight * 0.95
+                    onClicked: {
+                        webServerInfoPopup.asynchronous = false
+                        webServerInfoPopup.active = true
+                        webServerInfoPopup.item.open()
+                    }
                 }
                 ZCheckBox {
                     id: webServerOnOff
