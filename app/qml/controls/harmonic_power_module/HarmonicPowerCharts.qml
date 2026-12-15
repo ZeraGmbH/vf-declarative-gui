@@ -6,7 +6,7 @@ import QwtChart 1.0
 import GlobalConfig 1.0
 import ColorSettings 1.0
 import ModuleIntrospection 1.0
-import ZeraTranslation  1.0
+import ZeraTranslation 1.0
 
 Item {
     id: root
@@ -50,20 +50,16 @@ Item {
         ScrollBar.horizontal: hBar
 
         Keys.onLeftPressed: {
-            if(atXBeginning) {
+            if(atXBeginning)
                 event.accepted = false;
-            }
-            else {
+            else
                 flick(Math.sqrt(width)*55, 0)
-            }
         }
         Keys.onRightPressed: {
-            if(atXEnd) {
+            if(atXEnd)
                 event.accepted = false
-            }
-            else {
+            else
                 flick(-Math.sqrt(width)*55, 0)
-            }
         }
 
         ListView { // vert. scroll (ListView can scroll only one orientation)
