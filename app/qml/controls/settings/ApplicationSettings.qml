@@ -391,18 +391,6 @@ SettingsView {
                     Layout.bottomMargin: Layout.topMargin
                 }
                 ZButton {
-                    id: apiTrustThumb
-                    text: FAQH.strToGlyph("fa_info_circle")
-                    Layout.fillHeight: true
-                    font.pointSize: pointSize * 1.2
-                    Layout.preferredWidth: rowHeight * 0.95
-                    onClicked: {
-                        apiInfoPopup.asynchronous = false
-                        apiInfoPopup.active = true
-                        apiInfoPopup.item.open()
-                    }
-                }
-                ZButton {
                     id: apiTrustList
                     text: FAQH.strToGlyph("fa_cogs")
                     Layout.fillHeight: true
@@ -412,6 +400,18 @@ SettingsView {
                         trustListPopup.asynchronous = false
                         trustListPopup.active = true
                         trustListPopup.item.open()
+                    }
+                }
+                ZButton {
+                    id: apiTrustThumb
+                    text: FAQH.strToGlyph("fa_info_circle")
+                    Layout.fillHeight: true
+                    font.pointSize: pointSize * 1.2
+                    Layout.preferredWidth: rowHeight * 0.95
+                    onClicked: {
+                        apiInfoPopup.asynchronous = false
+                        apiInfoPopup.active = true
+                        apiInfoPopup.item.open()
                     }
                 }
                 ZCheckBox {
