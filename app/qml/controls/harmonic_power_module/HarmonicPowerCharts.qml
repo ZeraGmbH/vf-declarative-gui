@@ -61,6 +61,8 @@ Item {
             else
                 flick(-Math.sqrt(width)*55, 0)
         }
+        Keys.onUpPressed: listView.decrementCurrentIndex()
+        Keys.onDownPressed: listView.incrementCurrentIndex()
 
         ListView { // vert. scroll (ListView can scroll only one orientation)
             id: listView
