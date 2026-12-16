@@ -30,7 +30,7 @@ Popup {
     ListView {
         id: connectionList
         model: networkListModel
-        anchors { top: header.bottom; left: parent.left; right: parent.right }
+        anchors { top: header.bottom; bottom: closeButton.top; left: parent.left; right: parent.right }
         delegate: Item {
             id: ipLine
             height: lineHeight
