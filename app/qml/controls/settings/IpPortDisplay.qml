@@ -35,7 +35,7 @@ Item {
             spacing: horizonalTextMargin
             model: networkListModel
             delegate: Text {
-                height: parent.height
+                height: ipList.height
                 leftPadding: 5
                 verticalAlignment: Text.AlignVCenter
                 horizontalAlignment: Text.AlignHCenter
