@@ -84,7 +84,7 @@ ZButton {
             text: Z.tr("Close")
             font.pointSize: root.pointSize
             onClicked: popup.close()
-            anchors {top: grid.bottom; right: grid.right;}
+            anchors { top: grid.bottom; horizontalCenter: parent.horizontalCenter }
         }
     }
 }
