@@ -26,7 +26,7 @@ Popup {
         anchors { top: parent.top; left: parent.left; right: parent.right }
         horizontalAlignment: Label.AlignHCenter
         font.pointSize: displayWindow.pointSize
-        text: isNetworkConnected ? Z.tr("Remote connection info") : Z.tr("Not connected")
+        text: isNetworkConnected ? Z.tr("Connection information") : Z.tr("Not connected")
     }
 
     TabBar {
