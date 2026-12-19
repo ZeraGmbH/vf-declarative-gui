@@ -1,31 +1,8 @@
-#include <QApplication>
-#include <QQmlApplicationEngine>
-#include <QQmlContext>
-#include <QTimer>
-#include <QIcon>
-#include <QStandardPaths>
-#include <QDir>
-#include <QCommandLineParser>
-#include <ve_eventhandler.h>
-#include <vn_networksystem.h>
-#include <vn_tcpsystem.h>
-#include <tcpnetworkfactory.h>
-#include <vn_networkstatusevent.h>
-#include <veinqml.h>
-#include <veinqmlwrapper.h>
-#include <fontawesome-qml.h>
 #include "lineseriesfiller.h"
 #include "recorderfetchandcache.h"
 #include "vfcomponenteventdispatcher.h"
 #include "tableeventconsumer.h"
 #include "gluelogicpropertymap.h"
-#include <zeratranslationplugin.h>
-#include <advancednetworkmanager.h>
-#include <zeracomponents.h>
-#include <zeraveincomponents.h>
-#include <vectordiagramqmlregister.h>
-#include <jsonsettingsfile.h>
-#include "qmlfileio.h"
 #include "updatewrapper.h"
 #include "upstreamreleasegetter.h"
 #include "qmlappstarterforwebgl.h"
@@ -37,10 +14,36 @@
 #include "axisautoscaler.h"
 #include "singlevaluescaler.h"
 #include "vs_clientstorageeventsystem.h"
+
+#include <ve_eventhandler.h>
+#include <vn_networksystem.h>
+#include <vn_tcpsystem.h>
+#include <tcpnetworkfactory.h>
+#include <vn_networkstatusevent.h>
+#include <veinqml.h>
+#include <veinqmlwrapper.h>
+#include <fontawesome-qml.h>
+#include <zeratranslationplugin.h>
+#include <advancednetworkmanager.h>
+#include <zeracomponents.h>
+#include <zeraveincomponents.h>
+#include <vectordiagramqmlregister.h>
+#include <jsonsettingsfile.h>
+#include "qmlfileio.h"
 #include <qwtcharts.h>
 #include <declarativejsonitem.h>
 #include <zvkeyboardlayout.h>
 #include <qrcodeitem.h>
+#include <qwebglclientmonitor.h>
+#include <QApplication>
+#include <QQmlApplicationEngine>
+#include <QQmlContext>
+#include <QTimer>
+#include <QIcon>
+#include <QStandardPaths>
+#include <QDir>
+#include <QCommandLineParser>
+#include <qpa/qplatformnativeinterface.h>
 
 static void registerQmlExt(QQmlApplicationEngine &engine)
 {
@@ -195,6 +198,13 @@ int main(int argc, char *argv[])
     qputenv("QT_QUICK_CONTROLS_HOVER_ENABLED", QByteArray(webGlServer? "1" : "0"));
     if (webGlServer)
         qputenv("QT_WEBGL_MOUSETRACKING", "1");
+    QWebGLClientMonitor *monitor = static_cast<QWebGLClientMonitor *>(QGuiApplication::platformNativeInterface()->nativeResourceForIntegration("webglClientMonitor"));
+    if (monitor) {
+        QObject::connect(monitor, &QWebGLClientMonitor::sigClientConnectedChanged, [=]() {
+            QStringList addresses = monitor->clientIpAddresses();
+            qInfo("WebGL clients connected: %i", addresses.count());
+        });
+    }
 
     JsonSettingsFile *globalSettingsFile = JsonSettingsFile::getInstance();
     loadSettings(globalSettingsFile, webGlServer);

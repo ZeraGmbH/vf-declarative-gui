@@ -21,9 +21,11 @@ target_include_directories(vf-declarative-gui
 
 target_link_libraries(vf-declarative-gui
     PRIVATE
+    ${QTX}::GuiPrivate
     vf-declarative-gui-lib
     Zera::zera-json-settings
     qrcode-qml
+    qwebglclientmonitor
     )
 
 target_compile_definitions(vf-declarative-gui PRIVATE $<$<CONFIG:Debug>:QT_QML_DEBUG>)
