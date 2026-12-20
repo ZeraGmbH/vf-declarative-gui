@@ -25,6 +25,11 @@ target_include_directories(vf-declarative-gui-lib
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/itemmodels/LEM_DC>
     )
 
+# Forward QtWebGLPlugin plugin directory for development (debug build)
+get_filename_component(WEBGL_LIBRARY_DIR "${QtWebGLPlugin_DIR}/../.." ABSOLUTE)
+set(WEBGL_PLUGIN_DIR "${WEBGL_LIBRARY_DIR}/plugins/platforms")
+target_compile_definitions(vf-declarative-gui-lib PRIVATE WEBGL_PLUGIN_DIR="${WEBGL_PLUGIN_DIR}")
+
 target_link_libraries(vf-declarative-gui-lib
     PUBLIC
     zera-json-qml
