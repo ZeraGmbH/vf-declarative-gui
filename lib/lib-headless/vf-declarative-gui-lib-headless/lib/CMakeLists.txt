@@ -19,6 +19,7 @@ target_include_directories(vf-declarative-gui-lib-headless
 target_link_libraries(vf-declarative-gui-lib-headless
     PUBLIC
     ${QTX}::Core
+    ${QTX}::Network
     VeinMeta::VfFiles
     energy-graphs
     )
