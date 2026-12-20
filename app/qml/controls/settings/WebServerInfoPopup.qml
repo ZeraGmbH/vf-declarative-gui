@@ -2,9 +2,11 @@ import QtQuick 2.14
 import QtQuick.Controls 2.14
 import QtQuick.Layouts 1.14
 import QRCode 1.0
+import WebGLClients 1.0
 import GlobalConfig 1.0
 import ZeraComponents 1.0
 import ZeraTranslation 1.0
+import ZeraThemeConfig 1.0
 import anmsettings 1.0
 import "../../pages"
 
@@ -12,10 +14,11 @@ Popup {
     id: root
     anchors.centerIn: parent
     width: parent.width * 0.75
-    readonly property int dynamicLines: networkListModel.entryCount
+    readonly property bool webGlClientsConnected: WebGLClients.clientCount > 0
     readonly property real lineHeight: parent.height * 0.4
+    readonly property real clientConnectInfoHeight: webGlClientsConnected ? lineHeight * 0.5 : 0
     margins: GC.standardTextHorizMargin
-    height: header.implicitHeight + tabBar.implicitHeight + lineHeight + closeButton.implicitHeight + 2* GC.standardTextHorizMargin
+    height: header.implicitHeight + tabBar.implicitHeight + lineHeight + closeButton.implicitHeight + 2* GC.standardTextHorizMargin + clientConnectInfoHeight
     modal: true
     InfoInterface { id: networkListModel }
     readonly property bool isNetworkConnected: networkListModel.entryCount > 0
@@ -42,7 +45,7 @@ Popup {
     }
     SwipeView {
         id: swipeView
-        anchors { top: tabBar.bottom; bottom: closeButton.top; left: parent.left; right: parent.right }
+        anchors { top: tabBar.bottom; bottom: lblConnectedInfo.top; left: parent.left; right: parent.right }
         currentIndex: tabBar.currentIndex
         clip: true
         Repeater {
@@ -73,6 +76,18 @@ Popup {
             }
         }
     }
+    Label {
+        id: lblConnectedInfo
+        anchors { bottom: closeButton.top; left: parent.left; right: parent.right }
+        height: clientConnectInfoHeight
+        visible: webGlClientsConnected
+        horizontalAlignment: Label.AlignHCenter
+        verticalAlignment: Label.AlignVCenter
+        color: ZTC.accentColorMoreContrast
+        font.pointSize: displayWindow.pointSize
+        text: visible ? Z.tr("Remote control active") + " (" + WebGLClients.clientAddresses[0] + ")": ""
+    }
+
     ZButton {
         id: closeButton
         text: Z.tr("Close")
