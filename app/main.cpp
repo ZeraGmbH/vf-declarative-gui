@@ -8,6 +8,8 @@
 #include "qmlappstarterforwebgl.h"
 #include "qmlappstarterforwebserver.h"
 #include "qmlappstarterforapi.h"
+#include "webglipcscreenserver.h"
+#include "webglipcwebglclient.h"
 #include "screencapture.h"
 #include "authorizationrequesthandler.h"
 #include "vfrecorderjsonhelper.h"
@@ -71,6 +73,15 @@ RecorderFetchAndCache *getRecorderFetchAndCache(QQmlEngine *engine, QJSEngine *s
     Q_UNUSED(engine)
     Q_UNUSED(scriptEngine)
     return RecorderFetchAndCache::getInstance();
+}
+
+// QML 'WebGLClients' singleton - receive status info from WebGLApp
+static WebGlIpcScreenServer *s_webglClientReceiver = nullptr;
+WebGlIpcScreenServer *getWebGlIpcReceiver(QQmlEngine *engine, QJSEngine *scriptEngine)
+{
+    Q_UNUSED(engine)
+    Q_UNUSED(scriptEngine)
+    return s_webglClientReceiver;
 }
 
 static void registerQmlInt()
@@ -198,12 +209,27 @@ int main(int argc, char *argv[])
     qputenv("QT_QUICK_CONTROLS_HOVER_ENABLED", QByteArray(webGlServer? "1" : "0"));
     if (webGlServer)
         qputenv("QT_WEBGL_MOUSETRACKING", "1");
-    QWebGLClientMonitor *monitor = static_cast<QWebGLClientMonitor *>(QGuiApplication::platformNativeInterface()->nativeResourceForIntegration("webglClientMonitor"));
-    if (monitor) {
-        QObject::connect(monitor, &QWebGLClientMonitor::sigClientConnectedChanged, [=]() {
-            QStringList addresses = monitor->clientIpAddresses();
-            qInfo("WebGL clients connected: %i", addresses.count());
-        });
+
+    if (webGlServer) {
+        // WebGL app: report connected WebGL clients to the screen app
+        WebGlIpcWebGLClient *clientSender = new WebGlIpcWebGLClient(&app);
+        clientSender->connectToServer();
+        QWebGLClientMonitor *monitor = static_cast<QWebGLClientMonitor *>(QGuiApplication::platformNativeInterface()->nativeResourceForIntegration("webglClientMonitor"));
+        if (monitor) {
+            QObject::connect(monitor, &QWebGLClientMonitor::sigClientConnectedChanged, clientSender, [clientSender, monitor]() {
+                clientSender->updateClients(monitor->clientIpAddresses());
+            });
+            clientSender->updateClients(monitor->clientIpAddresses());
+        }
+        else
+            qWarning("WebGLClientMonitor unavailable - WebGL client information stays empty");
+    }
+    else {
+        // Screen app: receive WebGL client information from the webgl app
+        s_webglClientReceiver = new WebGlIpcScreenServer(&app);
+        qmlRegisterSingletonType<WebGlIpcScreenServer>("WebGLClients", 1, 0, "WebGLClients", getWebGlIpcReceiver);
+        if (!s_webglClientReceiver->startServer())
+            qWarning("WebGL client receiver could not start its socket server");
     }
 
     JsonSettingsFile *globalSettingsFile = JsonSettingsFile::getInstance();
