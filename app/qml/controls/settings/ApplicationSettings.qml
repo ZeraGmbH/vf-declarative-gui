@@ -34,6 +34,11 @@ SettingsView {
         anchors.fill: parent
         source: "qrc:/qml/controls/settings/WebServerInfoPopup.qml"
     }
+    function showWebglInfo() {
+        webServerInfoPopup.asynchronous = false
+        webServerInfoPopup.active = true
+        webServerInfoPopup.item.open()
+    }
     Loader {
         id: apiInfoPopup
         asynchronous: true
@@ -326,15 +331,7 @@ SettingsView {
                     Layout.rightMargin: parent.height * 0.1
                     verticalAlignment: Label.AlignVCenter
                 }
-                IpPortDisplay {
-                    id: rectWebServerIpPort
-                    show: ASWS.run
-                    port: ASWS.port
-                    Layout.fillHeight: true
-                    Layout.fillWidth: true
-                    Layout.topMargin: parent.height * 0.1
-                    Layout.bottomMargin: Layout.topMargin
-                }
+                Item { Layout.fillWidth: true }
                 ZButton {
                     id: webServerInfo
                     text: FAQH.strToGlyph("fa_info_circle")
@@ -342,11 +339,7 @@ SettingsView {
                     font.pointSize: pointSize * 1.2
                     visible: ASWS.run
                     Layout.preferredWidth: rowHeight * 0.95
-                    onClicked: {
-                        webServerInfoPopup.asynchronous = false
-                        webServerInfoPopup.active = true
-                        webServerInfoPopup.item.open()
-                    }
+                    onClicked: showWebglInfo()
                 }
                 ZCheckBox {
                     id: webServerOnOff
@@ -355,12 +348,14 @@ SettingsView {
                     onCheckedChanged: {
                         ASWS.run = checked
                         let userWantsOn = !ASWGL.running && checked
-                        if(userWantsOn)
+                        if (userWantsOn)
                             GC.setWebRemoteOn(true)
                         let userWantsOff = ASWGL.running && !checked
-                        if(userWantsOff)
+                        if (userWantsOff)
                             GC.setWebRemoteOn(false)
                         ASWGL.running = checked
+                        if (userWantsOn)
+                            showWebglInfo()
                     }
                 }
             }
