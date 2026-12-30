@@ -12,7 +12,6 @@
 #include "webglipcwebglclient.h"
 #include "screencapture.h"
 #include "authorizationrequesthandler.h"
-#include "vfrecorderjsonhelper.h"
 #include "axisautoscaler.h"
 #include "singlevaluescaler.h"
 #include "vs_clientstorageeventsystem.h"
@@ -106,7 +105,6 @@ static void registerQmlInt()
     qmlRegisterType<DeclarativeJsonItem>("DeclarativeJson", 1, 0, "DeclarativeJsonItem");
     qmlRegisterType<ScreenCapture>("ScreenCapture", 1, 0, "ScreenCapture");
     qmlRegisterType<AuthorizationRequestHandler>("AuthorizationRequestHandler", 1, 0, "AuthorizationRequestHandler");
-    qmlRegisterType<VfRecorderJsonHelper>("VfRecorderJsonHelper", 1, 0, "VfRecorderJsonHelper");
     qmlRegisterType<AxisAutoScaler>("AxisAutoScaler", 1, 0, "AxisAutoScaler");
     qmlRegisterType<SingleValueScaler>("SingleValueScaler", 1, 0, "SingleValueScaler");
     qmlRegisterType<UpdateWrapper>("UpdateWrapper", 1, 0, "UpdateWrapper");
