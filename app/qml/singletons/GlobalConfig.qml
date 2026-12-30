@@ -1,5 +1,5 @@
 pragma Singleton
-import QtQuick 2.0
+import QtQuick 2.14
 import ZeraSettings 1.0
 import SessionState 1.0
 import ZeraTranslation 1.0
