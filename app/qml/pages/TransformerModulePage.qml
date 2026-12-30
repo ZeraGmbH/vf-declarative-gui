@@ -226,6 +226,7 @@ Item {
     }
 
     SettingsView {
+        id: settingsView
         anchors.left: parent.left
         anchors.right: parent.right
         height: root.rowHeight * model.count
@@ -235,15 +236,16 @@ Item {
 
         model: ObjectModel {
             Item {
-                width: root.width
+                width: root.width - 2 * GC.standardTextHorizMargin
                 height: root.rowHeight
 
                 VFLineEdit {
                     id: parPrimClampPrim
                     description.text: Z.tr("Mp-Prim:")
                     description.width: root.width/10;
-                    height: root.rowHeight;
-                    width: root.width/2 - 8;
+                    height: root.rowHeight
+                    anchors.left: parent.left
+                    width: root.width/2 - 2*GC.standardTextHorizMargin;
 
                     entity: root.transformerModule
                     controlPropertyName: "PAR_PrimClampPrim"
@@ -257,11 +259,11 @@ Item {
                 }
                 VFLineEdit {
                     id: parPrimClampSec
-                    anchors.right: parent.right
                     description.text: Z.tr("Mp-Sec:")
                     description.width: root.width/10;
                     height: root.rowHeight;
-                    width: root.width/2 - 8;
+                    anchors.right: parent.right
+                    width: root.width/2 - 2*GC.standardTextHorizMargin;
 
                     entity: root.transformerModule
                     controlPropertyName: "PAR_PrimClampSec"
@@ -275,7 +277,7 @@ Item {
                 }
             }
             Item {
-                width: root.width
+                width: root.width - 2 * GC.standardTextHorizMargin
                 height: root.rowHeight
 
                 VFLineEdit {
@@ -283,7 +285,8 @@ Item {
                     description.text: Z.tr("X-Prim:")
                     description.width: root.width/10;
                     height: root.rowHeight;
-                    width: root.width/2 - 8;
+                    anchors.left: parent.left
+                    width: root.width/2 - 2*GC.standardTextHorizMargin;
 
                     entity: root.transformerModule
                     controlPropertyName: "PAR_DutPrimary"
@@ -297,11 +300,11 @@ Item {
                 }
                 VFLineEdit {
                     id: parDutSecondary
-                    anchors.right: parent.right
                     description.text: Z.tr("X-Sec:")
                     description.width: root.width/10;
                     height: root.rowHeight;
-                    width: root.width/2 - 8;
+                    anchors.right: parent.right
+                    width: root.width/2 - 2*GC.standardTextHorizMargin;
 
                     entity: root.transformerModule
                     controlPropertyName: "PAR_DutSecondary"
@@ -315,7 +318,7 @@ Item {
                 }
             }
             Item {
-                width: root.width
+                width: root.width - 2 * GC.standardTextHorizMargin
                 height: root.rowHeight
 
                 VFLineEdit {
@@ -323,7 +326,8 @@ Item {
                     description.text: Z.tr("Ms-Prim:")
                     description.width: root.width/10;
                     height: root.rowHeight;
-                    width: root.width/2 - 8;
+                    anchors.left: parent.left
+                    width: root.width/2 - 2*GC.standardTextHorizMargin;
 
                     entity: root.transformerModule
                     controlPropertyName: "PAR_SecClampPrim"
@@ -340,8 +344,8 @@ Item {
                     description.text: Z.tr("Ms-Sec:")
                     description.width: root.width/10;
                     height: root.rowHeight;
-                    width: root.width/2 - 8;
                     anchors.right: parent.right
+                    width: root.width/2 - 2*GC.standardTextHorizMargin;
 
                     entity: root.transformerModule
                     controlPropertyName: "PAR_SecClampSec"
