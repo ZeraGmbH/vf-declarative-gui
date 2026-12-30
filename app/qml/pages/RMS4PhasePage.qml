@@ -1,6 +1,5 @@
-import QtQuick 2.0
-import QtQuick.Controls 2.0
-import QtQuick.Controls.Material 2.0
+import QtQuick 2.14
+import QtQuick.Controls.Material 2.14
 import GlobalConfig 1.0
 import MeasChannelInfo 1.0
 import ColorSettings 1.0
@@ -9,7 +8,7 @@ import TableEventDistributor 1.0
 import SortFilterProxyModel 0.2
 import ModuleIntrospection 1.0
 import ZeraComponents 1.0
-import ZeraTranslation  1.0
+import ZeraTranslation 1.0
 import ZeraThemeConfig 1.0
 import FontAwesomeHash 1.0
 import "../controls"

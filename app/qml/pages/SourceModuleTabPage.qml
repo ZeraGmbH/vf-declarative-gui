@@ -1,18 +1,13 @@
-import QtQuick 2.0
-import QtQuick.Controls 2.0
-import QtQuick.Controls.Material 2.0
-import QtQuick.Layouts 1.0
+import QtQuick 2.14
+import QtQuick.Controls 2.14
+import QtQuick.Controls.Material 2.14
 import VeinEntity 1.0
 import GlobalConfig 1.0
-import FunctionTools 1.0
-import TableEventDistributor 1.0
-import ZeraTranslation  1.0
+import ZeraTranslation 1.0
 import DeclarativeJson 1.0
 import ZeraComponents 1.0
 import ZeraVeinComponents 1.0
 import ZeraThemeConfig 1.0
-import "../controls"
-import "../controls/settings"
 
 BaseTabPage {
     id: root

@@ -1,10 +1,9 @@
-import QtQuick 2.0
-import QtQuick.Controls 2.0
+import QtQuick 2.14
 import VeinEntity 1.0
 import GlobalConfig 1.0
 import ColorSettings 1.0
 import FunctionTools 1.0
-import ZeraTranslation  1.0
+import ZeraTranslation 1.0
 import ModuleIntrospection 1.0
 import ZeraThemeConfig 1.0
 import "../controls"
