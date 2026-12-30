@@ -1,6 +1,5 @@
 import QtQuick 2.14
-import QtQuick.Controls 2.14
-import ZeraTranslation  1.0
+import ZeraTranslation 1.0
 import MeasChannelInfo 1.0
 import SlowMachineSettingsHelper 1.0
 import ZeraComponents 1.0
