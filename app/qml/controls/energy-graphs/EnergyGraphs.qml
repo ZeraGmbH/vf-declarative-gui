@@ -1,12 +1,12 @@
-import QtQuick 2.5
-import QtQuick.Layouts 1.3
+import QtQuick 2.14
+import QtQuick.Layouts 1.14
 import QtQuick.Controls 2.14
-import QtCharts 2.0
+import QtCharts 2.14
 import GlobalConfig 1.0
 import ColorSettings 1.0
 import SessionState 1.0
 import ZeraComponents 1.0
-import ZeraTranslation  1.0
+import ZeraTranslation 1.0
 import AxisAutoScaler 1.0
 import ZeraThemeConfig 1.0
 import VeinEntity 1.0

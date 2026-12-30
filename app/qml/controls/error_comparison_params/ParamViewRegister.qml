@@ -1,10 +1,9 @@
-import QtQuick 2.5
-import QtQuick.Layouts 1.3
-import QtQuick.Controls 2.0
-import QtQuick.Controls.Material 2.0
+import QtQuick 2.14
+import QtQuick.Controls 2.14
+import QtQuick.Controls.Material 2.14
 import QtQml.Models 2.14
 import VeinEntity 1.0
-import ZeraTranslation  1.0
+import ZeraTranslation 1.0
 import GlobalConfig 1.0
 import FunctionTools 1.0
 import PowerModuleVeinGetter 1.0

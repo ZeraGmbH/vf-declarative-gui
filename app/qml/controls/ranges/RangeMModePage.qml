@@ -1,8 +1,7 @@
 import QtQuick 2.14
 import QtQuick.Controls 2.14
 import MeasChannelInfo 1.0
-import PowerModuleVeinGetter 1.0
-import ZeraTranslation  1.0
+import ZeraTranslation 1.0
 import VeinEntity 1.0
 import ZeraVeinComponents 1.0
 import ZeraComponents 1.0

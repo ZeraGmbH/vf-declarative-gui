@@ -1,4 +1,4 @@
-import QtQuick 2.0
+import QtQuick 2.14
 import ZeraVeinComponents 1.0
 import PowerModuleVeinGetter 1.0
 import ZeraTranslation 1.0

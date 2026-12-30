@@ -11,7 +11,6 @@ import ZeraVeinComponents 1.0
 import ZeraThemeConfig 1.0
 import "accu"
 import "ranges"
-import "logger"
 
 ToolBar {
     id: root
