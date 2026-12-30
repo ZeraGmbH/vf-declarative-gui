@@ -443,60 +443,6 @@ Item {
     }
 
     /////////////////////////////////////////////////////////////////////////////
-    // Inform entities periodically, that they have a GUI currently visible
-    // Background: Entities not visible can e.g slow down their actualize timers
-    // to save processing time/energy
-    Timer {
-        id: topmostNotifier
-        repeat: true
-        triggeredOnStart: true
-
-        property string currentNotifyEntities
-
-        // internal
-        readonly property var guiContext: currentGuiContext
-        onGuiContextChanged: {
-            stop()
-            currentNotifyEntities = ""
-            switch(guiContext) {
-            case guiContextEnum.GUI_METER_TEST:
-            case guiContextEnum.GUI_QUARTZ_REFERENCE:
-                currentNotifyEntities = "SEC1Module1"
-                interval = 1000
-                break;
-            case guiContextEnum.GUI_ENERGY_COMPARISON:
-                currentNotifyEntities = "SEC1Module2"
-                interval = 1000
-                break;
-            case guiContextEnum.GUI_ENERGY_REGISTER:
-                currentNotifyEntities = "SEM1Module1"
-                interval = 1000
-                break;
-            case guiContextEnum.GUI_POWER_REGISTER:
-                currentNotifyEntities = "SPM1Module1"
-                interval = 1000
-                break;
-            }
-            if(currentNotifyEntities !== "") {
-                start()
-            }
-            //console.info("Notify:", currentNotifyEntities)
-        }
-        onTriggered: {
-            var entityNames = currentNotifyEntities.split(',')
-            for(var idx=0; idx<entityNames.length; ++idx) {
-                if(VeinEntity.hasEntity(entityNames[idx])) {
-                    var entity = VeinEntity.getEntity(entityNames[idx])
-                    if(entity.hasComponent(["PAR_ClientActiveNotify"])) {
-                        ++entity.PAR_ClientActiveNotify
-                    }
-                }
-            }
-        }
-    }
-
-
-    /////////////////////////////////////////////////////////////////////////////
     // Database persistance settings TODO: let vein handle this
     property bool dbPersitenceDone: false
     property string currDatabaseFileName: Settings.getOption("logger_db_filename", "")
