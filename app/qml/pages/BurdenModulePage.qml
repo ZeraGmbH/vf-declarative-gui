@@ -159,7 +159,7 @@ BaseTabPage {
                         description.width: settingsView.descWidth
                         entity: page.burdenModule
                         controlPropertyName: "PAR_NominalRange"
-                        unit.text: burdenIntrospection.ComponentInfo[controlPropertyName].Unit + "   *"
+                        unit.text: burdenIntrospection.ComponentInfo[controlPropertyName].Unit + (page.isVoltagePage ? "   *" : "")
                         unit.width: settingsView.unitWidth
 
                         validator: ZDoubleValidator {
