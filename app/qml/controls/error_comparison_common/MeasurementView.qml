@@ -45,14 +45,12 @@ Item {
                 height: parent.height*0.8
                 width: root.width/7
                 clip: true
-                Image {
-                    source: ZTC.isDarkTheme ?
-                                "qrc:/data/staticdata/resources/Armed.svg" :
-                                "qrc:/data/staticdata/resources/Armed-for-light-theme.svg"
-                    sourceSize.width: parent.width
-                    fillMode: Image.TileHorizontally
-                    height: parent.height
-                    width: parent.width
+                SquareWave {
+                    anchors.fill: parent
+                    periods: 1
+                    highFirst: true
+                    showQuestionMark: true
+                    lineThicknessFactor: 0.75
                 }
             }
             Item {
@@ -62,30 +60,26 @@ Item {
                 height: parent.height*0.8
                 width: root.width/7
                 clip: true
-                Image {
-                    id: sqareWaveImage
-                    source: ZTC.isDarkTheme ?
-                                "qrc:/data/staticdata/resources/Ready.svg" :
-                                "qrc:/data/staticdata/resources/Ready-for-light-theme.svg"
-                    sourceSize.width: parent.width
-                    fillMode: Image.TileHorizontally
+                SquareWave {
+                    id: squareWave
                     height: parent.height
                     width: parent.width*2
-
-                    Timer {
-                        id: pseudoAnimation // An animation redraws whole scene by 60Hz. Reduce to 10Hz
-                        readonly property int cycleDurationMs: 1000
-                        readonly property int shotsPerSecond: 10
-                        interval: cycleDurationMs / shotsPerSecond
-                        running: animatedReady.visible
-                        repeat: true
-                        onTriggered: {
-                            var xVal = sqareWaveImage.x
-                            xVal -= animatedReady.width / (cycleDurationMs/interval)
-                            if (xVal <= -animatedReady.width)
-                                xVal = 0
-                            sqareWaveImage.x = xVal
-                        }
+                    periods: 2
+                    lineThicknessFactor: 0.75
+                }
+                Timer {
+                    id: pseudoAnimation // An animation redraws whole scene by 60Hz. Reduce to 10Hz
+                    readonly property int cycleDurationMs: 1000
+                    readonly property int shotsPerSecond: 10
+                    interval: cycleDurationMs / shotsPerSecond
+                    running: animatedReady.visible
+                    repeat: true
+                    onTriggered: {
+                        var xVal = squareWave.x
+                        xVal -= animatedReady.width / (cycleDurationMs/interval)
+                        if (xVal <= -animatedReady.width)
+                            xVal = 0
+                        squareWave.x = xVal
                     }
                 }
             }

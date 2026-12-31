@@ -30,6 +30,7 @@
         <file>qml/controls/appinfo/StatusView.qml</file>
         <file>qml/controls/error_comparison_common/ErrorMarginView.qml</file>
         <file>qml/controls/error_comparison_common/MeasurementView.qml</file>
+        <file>qml/controls/error_comparison_common/SquareWave.qml</file>
         <file>qml/controls/error_comparison_common/MeterConstantSettings.qml</file>
         <file>qml/controls/error_comparison_common/MultipleErrorView.qml</file>
         <file>qml/controls/error_comparison_common/ParamLineRefInputAndMMode.qml</file>
@@ -129,10 +130,6 @@
     <qresource prefix="/data">
         <file>staticdata/resources/MeterPrim.gif</file>
         <file>staticdata/resources/MeterSec.gif</file>
-        <file>staticdata/resources/Ready.svg</file>
-        <file>staticdata/resources/Ready-for-light-theme.svg</file>
-        <file>staticdata/resources/Armed.svg</file>
-        <file>staticdata/resources/Armed-for-light-theme.svg</file>
         <file>staticdata/resources/hpower.png</file>
         <file>staticdata/resources/hpower_light.png</file>
         <file>staticdata/resources/act_values.png</file>
