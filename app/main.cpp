@@ -167,8 +167,13 @@ int main(int argc, char *argv[])
     // We need to pin virtual keyboard on - otherwise Qml complains for unknown
     // Type 'InputPanel'
     qputenv("QT_IM_MODULE", QByteArray("qtvirtualkeyboard")); //virtual keyboard
-
     ZVKeyboardLayout::setKeyboardLayoutEnvironment();
+
+#ifdef QT_DEBUG
+    // In the development: Find our local webgl plugin
+    qputenv("QT_QPA_PLATFORM_PLUGIN_PATH", WEBGL_PLUGIN_DIR);
+#endif
+
 
     QLocale locale = QLocale("C");
     locale.setNumberOptions(QLocale::OmitGroupSeparator | QLocale::RejectGroupSeparator);

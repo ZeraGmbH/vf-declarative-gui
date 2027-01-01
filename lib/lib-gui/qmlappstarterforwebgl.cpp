@@ -41,14 +41,6 @@ void QmlAppStarterForWebGL::setRunning(const bool running)
         QStringList arguments = QStringList() << "-w"
             << "-platform"
             << QStringLiteral("webgl:port=%1").arg(m_port);
-
-#ifdef QT_DEBUG
-        // In the development: Find our local webgl plugin
-        QProcessEnvironment environment = QProcessEnvironment::systemEnvironment();
-        environment.insert(QStringLiteral("QT_QPA_PLATFORM_PLUGIN_PATH"), QStringLiteral(WEBGL_PLUGIN_DIR));
-        m_process.setProcessEnvironment(environment);
-#endif
-
         m_process.start(QCoreApplication::applicationFilePath(), arguments);
     }
     else if (!running && m_running) {

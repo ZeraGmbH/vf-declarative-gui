@@ -19,6 +19,11 @@ target_include_directories(vf-declarative-gui
     ${QWT_INCLUDE_DIRS}
     )
 
+# Forward QtWebGLPlugin plugin directory for development (debug build)
+get_filename_component(WEBGL_LIBRARY_DIR "${QtWebGLPlugin_DIR}/../.." ABSOLUTE)
+set(WEBGL_PLUGIN_DIR "${WEBGL_LIBRARY_DIR}/plugins/platforms")
+target_compile_definitions(vf-declarative-gui PRIVATE WEBGL_PLUGIN_DIR="${WEBGL_PLUGIN_DIR}")
+
 target_link_libraries(vf-declarative-gui
     PRIVATE
     ${QTX}::GuiPrivate
